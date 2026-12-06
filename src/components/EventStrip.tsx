@@ -497,7 +497,7 @@ export const EventStrip: React.FC<EventStripProps> = ({
 
   return (
     <section className="bg-[var(--surface)] border-b border-[var(--line)] w-full">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 space-y-3">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-4 space-y-3">
         {/* Control Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--line)]">
           <div className="flex items-center gap-3 flex-wrap">

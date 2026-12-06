@@ -223,18 +223,24 @@ export default function App() {
       let calEvents: EconomicEvent[] = [];
       let prov = 'engine_live';
 
-      try {
-        const res = await fetch(url);
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          const data = await res.json();
-          if (Array.isArray(data.events) && data.events.length > 0) {
-            calEvents = data.events;
-            prov = data.provider || 'engine_live';
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch(url);
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('application/json')) {
+            const data = await res.json();
+            if (Array.isArray(data.events) && data.events.length > 0) {
+              calEvents = data.events;
+              prov = data.provider || 'engine_live';
+              break;
+            }
           }
+        } catch {
+          // Retry once before fallback
         }
-      } catch {
-        // Fallback below
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+        }
       }
 
       // If backend API is not available (e.g. static CDN, Netlify deploy, offline), use dynamic master Forex Factory calendar
@@ -345,12 +351,20 @@ export default function App() {
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${protocol}//${window.location.host}/ws`;
 
+    let isUnmounted = false;
+    let hasEverOpened = false;
+    let failedAttempts = 0;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
     const connectWs = () => {
+      if (isUnmounted) return;
       try {
         const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
 
         ws.onopen = () => {
+          hasEverOpened = true;
+          failedAttempts = 0;
           setIsConnected(true);
           addLog('INFO', 'SYSTEM', 'Macro Signal Engine connection active');
         };
@@ -420,7 +434,13 @@ export default function App() {
 
         ws.onclose = () => {
           setIsConnected(false);
-          setTimeout(connectWs, 4000);
+          if (isUnmounted) return;
+          if (!hasEverOpened) {
+            failedAttempts += 1;
+            // On serverless platforms (e.g. Vercel) there is no /ws endpoint; stop retrying after 2 failed probes
+            if (failedAttempts >= 2) return;
+          }
+          reconnectTimer = setTimeout(connectWs, 4000);
         };
 
         ws.onerror = () => {
@@ -434,6 +454,8 @@ export default function App() {
     connectWs();
 
     return () => {
+      isUnmounted = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       wsRef.current?.close();
     };
   }, [addLog, apiConfig.soundAlerts, runEvaluation]);
@@ -636,7 +658,7 @@ export default function App() {
       )}
 
       {/* 4. Main Workspace Layout */}
-      <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* PAGE 1: Macro & Calendar Hub */}
         {activePage === 'macro' && (
           <>
@@ -735,7 +757,7 @@ export default function App() {
 
         {/* PAGE 3: Technical Analysis Engine (OTIVO TV) */}
         {activePage === 'technical' && (
-          <div className="w-full max-w-3xl py-6">
+          <div className="w-full py-6">
             <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[6px] p-6 space-y-4">
               <div className="flex items-center gap-2 text-[var(--muted)] text-[13px]">
                 <Tv className="w-4 h-4" />

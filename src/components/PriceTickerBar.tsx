@@ -73,7 +73,7 @@ export const PriceTickerBar: React.FC<PriceTickerBarProps> = ({
 
   return (
     <div className="bg-[var(--surface-alt)] border-b border-[var(--line)] w-full">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 relative">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 relative">
         <span className="text-[12px] font-semibold text-[var(--muted)] pr-2 border-r border-[var(--line)] flex-shrink-0">
           Quotes
         </span>

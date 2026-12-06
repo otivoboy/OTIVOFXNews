@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="border-b border-[var(--line)] bg-[var(--surface)] sticky top-0 z-40 w-full">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 flex items-center justify-between h-14 gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14 gap-4">
         {/* Brand */}
         <div className="flex items-center gap-3 flex-shrink-0">
           <img
