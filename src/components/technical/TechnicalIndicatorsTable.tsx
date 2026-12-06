@@ -124,43 +124,43 @@ export const TechnicalIndicatorsTable: React.FC<TechnicalIndicatorsTableProps> =
       {/* 2-Column Grid: Technical Indicators Breakdown vs Moving Averages */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Technical Indicators Table (6 cols) */}
-        <div className="lg:col-span-6 bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-xs">
-          <div className="px-4 py-3 bg-[#faf8f4] border-b border-[#e2dcd2] flex items-center justify-between">
-            <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+        <div className="lg:col-span-6 bg-[var(--surface)] border border-[var(--line)] rounded-xl overflow-hidden">
+          <div className="px-4 py-3 bg-[var(--surface-alt)] border-b border-[var(--line)] flex items-center justify-between">
+            <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
               Technical Indicators ({timeframe.toUpperCase()})
             </h4>
-            <div className="text-[11px] font-mono text-slate-600">
-              <span className="text-emerald-700 font-bold">Buy: {tiBuy}</span> •{' '}
-              <span className="text-slate-600 font-bold">Neutral: {tiNeu}</span> •{' '}
-              <span className="text-rose-700 font-bold">Sell: {tiSell}</span>
+            <div className="text-[11px] font-mono text-[var(--muted)]">
+              <span className="text-[var(--status-pos)] font-bold">Buy: {tiBuy}</span> •{' '}
+              <span className="text-[var(--muted)] font-bold">Neutral: {tiNeu}</span> •{' '}
+              <span className="text-[var(--status-neg)] font-bold">Sell: {tiSell}</span>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="bg-[#f4efe6] text-slate-700 font-semibold border-b border-[#e2dcd2] text-[11px]">
+                <tr className="bg-[var(--paper)] text-[var(--muted)] font-semibold border-b border-[var(--line)] text-[11px]">
                   <th className="py-2 px-3">Name</th>
                   <th className="py-2 px-3 text-right">Value</th>
                   <th className="py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eee8dc] text-slate-800 font-mono">
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)] font-mono">
                 {displayIndicators.map((ind, idx) => {
                   const isBuy = ind.action.includes('Buy');
                   const isSell = ind.action.includes('Sell');
                   return (
-                    <tr key={idx} className="hover:bg-[#faf7f0] transition-colors">
-                      <td className="py-2 px-3 font-sans font-medium text-slate-800">{ind.name}</td>
-                      <td className="py-2 px-3 text-right font-bold text-slate-900">{ind.value}</td>
+                    <tr key={idx} className="hover:bg-[var(--surface-alt)] transition-colors">
+                      <td className="py-2 px-3 font-sans font-medium text-[var(--ink)]">{ind.name}</td>
+                      <td className="py-2 px-3 text-right font-bold text-[var(--ink)]">{ind.value}</td>
                       <td className="py-2 px-3 text-right">
                         <span
                           className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                             isBuy
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                              ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-emerald-500/30'
                               : isSell
-                              ? 'bg-rose-100 text-rose-800 border border-rose-300'
-                              : 'bg-slate-100 text-slate-700 border border-slate-300'
+                              ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-rose-500/30'
+                              : 'bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--line)]'
                           }`}
                         >
                           {ind.action}
@@ -175,49 +175,49 @@ export const TechnicalIndicatorsTable: React.FC<TechnicalIndicatorsTableProps> =
         </div>
 
         {/* Moving Averages Table (6 cols) */}
-        <div className="lg:col-span-6 bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-xs">
-          <div className="px-4 py-3 bg-[#faf8f4] border-b border-[#e2dcd2] flex items-center justify-between">
-            <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+        <div className="lg:col-span-6 bg-[var(--surface)] border border-[var(--line)] rounded-xl overflow-hidden">
+          <div className="px-4 py-3 bg-[var(--surface-alt)] border-b border-[var(--line)] flex items-center justify-between">
+            <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
               Moving Averages ({timeframe.toUpperCase()})
             </h4>
-            <div className="text-[11px] font-mono text-slate-600">
-              <span className="text-emerald-700 font-bold">Buy: {maBuy}</span> •{' '}
-              <span className="text-rose-700 font-bold">Sell: {maSell}</span>
+            <div className="text-[11px] font-mono text-[var(--muted)]">
+              <span className="text-[var(--status-pos)] font-bold">Buy: {maBuy}</span> •{' '}
+              <span className="text-[var(--status-neg)] font-bold">Sell: {maSell}</span>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="bg-[#f4efe6] text-slate-700 font-semibold border-b border-[#e2dcd2] text-[11px]">
+                <tr className="bg-[var(--paper)] text-[var(--muted)] font-semibold border-b border-[var(--line)] text-[11px]">
                   <th className="py-2 px-3">Period</th>
                   <th className="py-2 px-3 text-right">Simple (SMA)</th>
                   <th className="py-2 px-3 text-right">Exponential (EMA)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eee8dc] text-slate-800 font-mono">
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)] font-mono">
                 {displayMAs.map((ma, idx) => (
-                  <tr key={idx} className="hover:bg-[#faf7f0] transition-colors">
-                    <td className="py-2.5 px-3 font-sans font-bold text-slate-800">{ma.period}</td>
+                  <tr key={idx} className="hover:bg-[var(--surface-alt)] transition-colors">
+                    <td className="py-2.5 px-3 font-sans font-bold text-[var(--ink)]">{ma.period}</td>
                     <td className="py-2.5 px-3 text-right">
-                      <span className="text-slate-900 font-bold mr-1.5">{ma.sma.toFixed(precision)}</span>
+                      <span className="text-[var(--ink)] font-bold mr-1.5">{ma.sma.toFixed(precision)}</span>
                       <span
                         className={`inline-block px-1.5 py-0.2 rounded text-[9px] font-bold uppercase ${
                           ma.smaAction === 'Buy'
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            : 'bg-rose-100 text-rose-800 border border-rose-300'
+                            ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-emerald-500/30'
+                            : 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-rose-500/30'
                         }`}
                       >
                         {ma.smaAction}
                       </span>
                     </td>
                     <td className="py-2.5 px-3 text-right">
-                      <span className="text-slate-900 font-bold mr-1.5">{ma.ema.toFixed(precision)}</span>
+                      <span className="text-[var(--ink)] font-bold mr-1.5">{ma.ema.toFixed(precision)}</span>
                       <span
                         className={`inline-block px-1.5 py-0.2 rounded text-[9px] font-bold uppercase ${
                           ma.emaAction === 'Buy'
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            : 'bg-rose-100 text-rose-800 border border-rose-300'
+                            ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-emerald-500/30'
+                            : 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-rose-500/30'
                         }`}
                       >
                         {ma.emaAction}
@@ -232,12 +232,12 @@ export const TechnicalIndicatorsTable: React.FC<TechnicalIndicatorsTableProps> =
       </div>
 
       {/* Pivot Points Matrix Table */}
-      <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-xs">
-        <div className="px-4 py-3 bg-[#faf8f4] border-b border-[#e2dcd2] flex items-center justify-between">
-          <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl overflow-hidden">
+        <div className="px-4 py-3 bg-[var(--surface-alt)] border-b border-[var(--line)] flex items-center justify-between">
+          <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
             Pivot Points Calculation Matrix ({timeframe.toUpperCase()})
           </h4>
-          <span className="text-[11px] font-mono text-slate-500">
+          <span className="text-[11px] font-mono text-[var(--muted)]">
             Multi-Formula Support & Resistance Levels
           </span>
         </div>
@@ -245,28 +245,28 @@ export const TechnicalIndicatorsTable: React.FC<TechnicalIndicatorsTableProps> =
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-sans">
             <thead>
-              <tr className="bg-[#f4efe6] text-slate-700 font-semibold border-b border-[#e2dcd2] text-[11px]">
+              <tr className="bg-[var(--paper)] text-[var(--muted)] font-semibold border-b border-[var(--line)] text-[11px]">
                 <th className="py-2.5 px-3">Name</th>
-                <th className="py-2.5 px-3 text-right text-rose-800 font-bold">S3</th>
-                <th className="py-2.5 px-3 text-right text-rose-700 font-bold">S2</th>
-                <th className="py-2.5 px-3 text-right text-rose-600 font-bold">S1</th>
-                <th className="py-2.5 px-3 text-right text-sky-900 font-black">Pivot Point</th>
-                <th className="py-2.5 px-3 text-right text-emerald-600 font-bold">R1</th>
-                <th className="py-2.5 px-3 text-right text-emerald-700 font-bold">R2</th>
-                <th className="py-2.5 px-3 text-right text-emerald-800 font-bold">R3</th>
+                <th className="py-2.5 px-3 text-right text-rose-400 font-bold">S3</th>
+                <th className="py-2.5 px-3 text-right text-rose-300 font-bold">S2</th>
+                <th className="py-2.5 px-3 text-right text-rose-300 font-bold">S1</th>
+                <th className="py-2.5 px-3 text-right text-sky-300 font-bold">Pivot Point</th>
+                <th className="py-2.5 px-3 text-right text-emerald-300 font-bold">R1</th>
+                <th className="py-2.5 px-3 text-right text-emerald-300 font-bold">R2</th>
+                <th className="py-2.5 px-3 text-right text-emerald-400 font-bold">R3</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee8dc] text-slate-800 font-mono">
+            <tbody className="divide-y divide-[var(--line)] text-[var(--ink)] font-mono">
               {displayPivots.map((p, idx) => (
-                <tr key={idx} className="hover:bg-[#faf7f0] transition-colors">
-                  <td className="py-2.5 px-3 font-sans font-bold text-slate-800">{p.name}</td>
-                  <td className="py-2.5 px-3 text-right text-rose-800 font-bold">{p.s3.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right text-rose-700 font-bold">{p.s2.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right text-rose-600 font-bold">{p.s1.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right font-black text-sky-900 bg-sky-50/50">{p.pp.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-600 font-bold">{p.r1.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700 font-bold">{p.r2.toFixed(precision)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-800 font-bold">{p.r3.toFixed(precision)}</td>
+                <tr key={idx} className="hover:bg-[var(--surface-alt)] transition-colors">
+                  <td className="py-2.5 px-3 font-sans font-bold text-[var(--ink)]">{p.name}</td>
+                  <td className="py-2.5 px-3 text-right text-rose-400 font-bold">{p.s3.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right text-rose-300 font-bold">{p.s2.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right text-rose-300 font-bold">{p.s1.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right font-bold text-sky-300 bg-sky-500/10">{p.pp.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right text-emerald-300 font-bold">{p.r1.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right text-emerald-300 font-bold">{p.r2.toFixed(precision)}</td>
+                  <td className="py-2.5 px-3 text-right text-emerald-400 font-bold">{p.r3.toFixed(precision)}</td>
                 </tr>
               ))}
             </tbody>

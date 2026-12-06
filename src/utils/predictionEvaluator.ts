@@ -1,7 +1,7 @@
 export interface PredictionConfirmation {
   status: 'CORRECT' | 'WRONG_BEAT' | 'WRONG_MISS' | 'PENDING' | 'NO_FORECAST';
   badgeLabel: string;
-  badgeTone: string; // Tailwind color styles
+  badgeTone: string;
   pillTone: string;
   borderTone: string;
   details: string;
@@ -20,34 +20,32 @@ export function evaluatePredictionAccuracy(
   unit: string = '',
   tolerance: number = 0.01
 ): PredictionConfirmation {
-  // If actual is not yet released
   if (actual === null || actual === undefined) {
     return {
       status: 'PENDING',
       badgeLabel: 'Awaiting Release',
-      badgeTone: 'bg-amber-100 text-amber-900 border-amber-300',
-      pillTone: 'bg-amber-500/15 text-amber-800 border-amber-300',
-      borderTone: 'border-amber-300',
+      badgeTone: 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border-[var(--status-warn)]/30',
+      pillTone: 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border-[var(--status-warn)]/30',
+      borderTone: 'border-[var(--status-warn)]/40',
       details: forecast !== null && forecast !== undefined ? `Consensus Forecast: ${forecast}${unit}` : 'Awaiting scheduled release data',
       delta: null,
       deltaStr: 'Pending',
-      verdictText: 'PENDING DATA RELEASE',
+      verdictText: 'Pending data release',
       isCorrect: null,
     };
   }
 
-  // If no forecast consensus existed
   if (forecast === null || forecast === undefined) {
     return {
       status: 'NO_FORECAST',
       badgeLabel: 'No Consensus',
-      badgeTone: 'bg-slate-100 text-slate-700 border-slate-300',
-      pillTone: 'bg-slate-500/15 text-slate-700 border-slate-300',
-      borderTone: 'border-slate-300',
+      badgeTone: 'bg-[var(--surface-alt)] text-[var(--muted)] border-[var(--line)]',
+      pillTone: 'bg-[var(--surface-alt)] text-[var(--muted)] border-[var(--line)]',
+      borderTone: 'border-[var(--line)]',
       details: `Actual: ${actual > 0 && unit === '%' ? '+' : ''}${actual}${unit} (Qualitative catalyst without standard numeric consensus)`,
       delta: null,
       deltaStr: 'N/A',
-      verdictText: 'PUBLISHED (NO FORECAST)',
+      verdictText: 'Published (no forecast)',
       isCorrect: null,
     };
   }
@@ -55,7 +53,6 @@ export function evaluatePredictionAccuracy(
   const delta = Number((actual - forecast).toFixed(3));
   const absDelta = Math.abs(delta);
 
-  // Epsilon check: tolerance is absolute (e.g. 0.01) or 2.5% of forecast magnitude for large numbers (like 220k claims)
   const dynamicTolerance = forecast !== 0 && Math.abs(forecast) > 5 ? Math.abs(forecast) * 0.015 : tolerance;
   const isAccurate = absDelta <= dynamicTolerance;
 
@@ -65,14 +62,14 @@ export function evaluatePredictionAccuracy(
   if (isAccurate) {
     return {
       status: 'CORRECT',
-      badgeLabel: 'Prediction Correct (In-Line)',
-      badgeTone: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-      pillTone: 'bg-emerald-500/20 text-emerald-900 border-emerald-300',
-      borderTone: 'border-emerald-500',
-      details: `Consensus prediction was ACCURATE. Actual (${fmtVal(actual)}) matched forecast (${fmtVal(forecast)}).`,
+      badgeLabel: 'In-line',
+      badgeTone: 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border-[var(--status-pos)]/30',
+      pillTone: 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border-[var(--status-pos)]/30',
+      borderTone: 'border-[var(--status-pos)]/40',
+      details: `Actual (${fmtVal(actual)}) matched forecast (${fmtVal(forecast)}).`,
       delta: 0,
       deltaStr: '0.00 in-line',
-      verdictText: 'PREDICTION ACCURATE (MATCHED CONSENSUS)',
+      verdictText: 'Matched consensus',
       isCorrect: true,
     };
   }
@@ -80,27 +77,27 @@ export function evaluatePredictionAccuracy(
   if (delta > 0) {
     return {
       status: 'WRONG_BEAT',
-      badgeLabel: `Prediction Wrong (Beat ${fmtDelta(delta)})`,
-      badgeTone: 'bg-cyan-100 text-cyan-950 border-cyan-300',
-      pillTone: 'bg-cyan-500/20 text-cyan-900 border-cyan-300',
-      borderTone: 'border-cyan-500',
-      details: `Consensus prediction was WRONG. Actual (${fmtVal(actual)}) beat consensus forecast (${fmtVal(forecast)}) by ${fmtDelta(delta)}.`,
+      badgeLabel: `Beat (${fmtDelta(delta)})`,
+      badgeTone: 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border-[var(--status-pos)]/30',
+      pillTone: 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border-[var(--status-pos)]/30',
+      borderTone: 'border-[var(--status-pos)]/40',
+      details: `Actual (${fmtVal(actual)}) beat consensus forecast (${fmtVal(forecast)}) by ${fmtDelta(delta)}.`,
       delta,
       deltaStr: fmtDelta(delta),
-      verdictText: `PREDICTION WRONG • BEAT CONSENSUS (${fmtDelta(delta)})`,
+      verdictText: `Beat consensus (${fmtDelta(delta)})`,
       isCorrect: false,
     };
   } else {
     return {
       status: 'WRONG_MISS',
-      badgeLabel: `Prediction Wrong (Miss ${fmtDelta(delta)})`,
-      badgeTone: 'bg-rose-100 text-rose-950 border-rose-300',
-      pillTone: 'bg-rose-500/20 text-rose-900 border-rose-300',
-      borderTone: 'border-rose-500',
-      details: `Consensus prediction was WRONG. Actual (${fmtVal(actual)}) missed consensus forecast (${fmtVal(forecast)}) by ${fmtDelta(delta)}.`,
+      badgeLabel: `Miss (${fmtDelta(delta)})`,
+      badgeTone: 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border-[var(--status-neg)]/30',
+      pillTone: 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border-[var(--status-neg)]/30',
+      borderTone: 'border-[var(--status-neg)]/40',
+      details: `Actual (${fmtVal(actual)}) missed consensus forecast (${fmtVal(forecast)}) by ${fmtDelta(delta)}.`,
       delta,
       deltaStr: fmtDelta(delta),
-      verdictText: `PREDICTION WRONG • MISSED CONSENSUS (${fmtDelta(delta)})`,
+      verdictText: `Missed consensus (${fmtDelta(delta)})`,
       isCorrect: false,
     };
   }

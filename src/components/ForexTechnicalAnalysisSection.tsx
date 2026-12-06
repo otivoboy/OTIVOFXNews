@@ -604,30 +604,29 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & DERIV LIVE FEED STATUS */}
-      <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-sans tracking-tight flex items-center gap-1.5">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink)] font-sans tracking-tight flex items-center gap-1.5">
               <span>Technical Analysis</span>
-              <span className="text-slate-400 font-normal">&gt;</span>
-              <span className="text-sky-800 font-bold text-base sm:text-lg">{activePair.name}</span>
+              <span className="text-[var(--muted)] font-normal">&gt;</span>
+              <span className="text-sky-300 font-bold text-base sm:text-lg">{activePair.name}</span>
             </h1>
             
             {/* Deriv Real-Time Market Status Pill */}
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-300 shadow-2xs">
+              <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded bg-[var(--status-pos-bg)] text-[var(--status-pos)] font-bold border border-emerald-500/30">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--status-pos)]"></span>
                 </span>
                 DERIV MARKET STREAM: LIVE ({derivLatency}ms)
               </span>
-              <span className="text-[10px] font-mono text-slate-500 hidden sm:inline-block">
+              <span className="text-[10px] font-mono text-[var(--muted)] hidden sm:inline-block">
                 Tick #{tickCount}
               </span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 font-sans mt-1">
+          <p className="text-xs text-[var(--muted)] font-sans mt-1">
             Gauges, oscillators, and moving averages powered by live Deriv market movements across all timeframes.
           </p>
         </div>
@@ -645,8 +644,8 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer border flex-shrink-0 ${
                   isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                    : 'bg-[#faf8f4] text-slate-700 border-[#e2dcd2] hover:bg-[#ede6d9]'
+                    ? 'bg-[var(--accent-solid)] text-white border-emerald-500/40'
+                    : 'bg-[var(--surface-alt)] text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)]'
                 }`}
               >
                 {pair.symbol}
@@ -657,7 +656,7 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
       </div>
 
       {/* 2. TIMEFRAME SELECTOR TABS (POWERED BY REAL DERIV TIMEFRAME MOVEMENTS) */}
-      <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl p-2.5 shadow-xs">
+      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-2.5">
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
           {computedAllTimeframes.map((tf) => {
             const isSelected = selectedTimeframe === tf.timeframe;
@@ -667,8 +666,8 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                 onClick={() => setSelectedTimeframe(tf.timeframe)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-sans transition flex flex-col items-center gap-1 cursor-pointer flex-shrink-0 border ${
                   isSelected
-                    ? 'bg-sky-50/90 border-sky-400 text-sky-950 font-bold shadow-xs ring-1 ring-sky-300'
-                    : 'bg-[#faf8f4] hover:bg-[#f0eae0] text-slate-700 border-[#e2dcd2]'
+                    ? 'bg-sky-500/15 border-sky-400/50 text-sky-200 font-bold ring-1 ring-sky-500/30'
+                    : 'bg-[var(--surface-alt)] hover:bg-[var(--paper)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)]'
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -677,14 +676,14 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                 <span
                   className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase ${
                     tf.badge === 'Strong Buy'
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-emerald-500/20 text-emerald-300'
                       : tf.badge === 'Buy'
-                      ? 'bg-emerald-50 text-emerald-700'
+                      ? 'bg-emerald-500/10 text-emerald-300'
                       : tf.badge === 'Neutral'
-                      ? 'bg-slate-200 text-slate-700'
+                      ? 'bg-slate-500/20 text-slate-300'
                       : tf.badge === 'Sell'
-                      ? 'bg-rose-50 text-rose-700'
-                      : 'bg-rose-100 text-rose-800'
+                      ? 'bg-rose-500/10 text-rose-300'
+                      : 'bg-rose-500/20 text-rose-300'
                   }`}
                 >
                   {tf.badge}
@@ -702,7 +701,7 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
           {/* SPEEDOMETER TRI-GAUGE CARD WITH DERIV MOVEMENTS */}
           <div 
             key={`${selectedPairSymbol}-${selectedTimeframe}`}
-            className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl p-5 sm:p-6 shadow-xs"
+            className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5 sm:p-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center justify-items-center">
               {/* Left Gauge: Technical Indicators (3.5 cols) */}
@@ -719,7 +718,7 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
               </div>
 
               {/* Center Gauge: Hero Summary (6 cols) */}
-              <div className="md:col-span-6 w-full flex justify-center border-y md:border-y-0 md:border-x border-[#e8e2d8] py-4 md:py-0 md:px-4">
+              <div className="md:col-span-6 w-full flex justify-center border-y md:border-y-0 md:border-x border-[var(--line)] py-4 md:py-0 md:px-4">
                 <TechnicalGauge
                   title={`Summary (${activeTFConfig.label})`}
                   signal={activeTFConfig.sumSignal}
@@ -770,25 +769,25 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
           <TechnicalEconomicCalendar assetSymbol={activePair.symbol} />
 
           {/* EXPANDABLE INSTITUTIONAL 5-PILLAR SMC & WYCKOFF FRAMEWORK */}
-          <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl overflow-hidden">
             <button
               onClick={() => setIsAdvancedPillarsOpen(!isAdvancedPillarsOpen)}
-              className="w-full px-4 py-3.5 bg-[#faf8f4] hover:bg-[#f2ece0] transition-colors border-b border-[#e2dcd2] flex items-center justify-between cursor-pointer"
+              className="w-full px-4 py-3.5 bg-[var(--surface-alt)] hover:bg-[var(--paper)] transition-colors border-b border-[var(--line)] flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-center gap-2 text-left">
-                <div className="p-1.5 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">
+                <div className="p-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 font-sans">
+                  <h3 className="text-sm font-bold text-[var(--ink)] font-sans">
                     Institutional Smart Money Concepts (SMC) & 5-Pillar Matrix
                   </h3>
-                  <p className="text-xs text-slate-500 font-sans">
+                  <p className="text-xs text-[var(--muted)] font-sans">
                     Order Blocks, FVGs, Liquidity Sweeps, Wyckoff Schematics & Position Sizing Engine
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-sky-700 font-bold">
+              <div className="flex items-center gap-2 text-xs font-mono text-sky-300 font-bold">
                 <span>{isAdvancedPillarsOpen ? 'Hide Institutional View' : 'Expand Full Matrix'}</span>
                 {isAdvancedPillarsOpen ? (
                   <ChevronUp className="w-4 h-4" />
@@ -799,10 +798,10 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
             </button>
 
             {isAdvancedPillarsOpen && (
-              <div className="p-4 sm:p-5 space-y-5 border-t border-[#e2dcd2]">
+              <div className="p-4 sm:p-5 space-y-5 border-t border-[var(--line)]">
                 {/* MTFA Mode Switcher */}
-                <div className="flex items-center justify-between bg-[#faf8f4] p-3 rounded-lg border border-[#ded5c6]">
-                  <span className="text-xs font-bold text-slate-800">
+                <div className="flex items-center justify-between bg-[var(--surface-alt)] p-3 rounded-lg border border-[var(--line)]">
+                  <span className="text-xs font-bold text-[var(--ink)]">
                     Active Multi-Timeframe Strategy Focus:
                   </span>
                   <div className="flex items-center gap-1.5 font-mono text-xs">
@@ -810,8 +809,8 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                       onClick={() => setTimeframeMode('HTF')}
                       className={`px-3 py-1 rounded font-bold cursor-pointer transition ${
                         timeframeMode === 'HTF'
-                          ? 'bg-sky-700 text-white shadow-xs'
-                          : 'bg-white text-slate-700 border border-slate-300'
+                          ? 'bg-sky-700 text-white'
+                          : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
                       }`}
                     >
                       HTF (Daily / 4H Macro)
@@ -820,8 +819,8 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                       onClick={() => setTimeframeMode('LTF')}
                       className={`px-3 py-1 rounded font-bold cursor-pointer transition ${
                         timeframeMode === 'LTF'
-                          ? 'bg-emerald-700 text-white shadow-xs'
-                          : 'bg-white text-slate-700 border border-slate-300'
+                          ? 'bg-[var(--accent-solid)] text-white'
+                          : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
                       }`}
                     >
                       LTF (15M / 5M Precision)
@@ -832,103 +831,103 @@ export const ForexTechnicalAnalysisSection: React.FC<ForexTechnicalAnalysisSecti
                 {/* SMC, Elliott Wave & Wyckoff Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* SMC Card */}
-                  <div className="p-3.5 rounded-xl bg-[#faf8f4] border border-[#e8e2d8] space-y-2">
-                    <span className="text-xs font-bold text-slate-900 block">SMC Order Blocks</span>
-                    <div className="p-2 rounded bg-amber-50 border border-amber-200 text-xs font-mono">
-                      <span className="text-amber-800 font-bold block">{activeTFData.advanced.smc.orderBlockType.replace(/_/g, ' ')}</span>
-                      <span className="text-amber-950 font-black">
+                  <div className="p-3.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--line)] space-y-2">
+                    <span className="text-xs font-bold text-[var(--ink)] block">SMC Order Blocks</span>
+                    <div className="p-2 rounded bg-[var(--status-warn-bg)] border border-amber-500/30 text-xs font-mono">
+                      <span className="text-[var(--status-warn)] font-bold block">{activeTFData.advanced.smc.orderBlockType.replace(/_/g, ' ')}</span>
+                      <span className="text-amber-200 font-bold">
                         [{activeTFData.advanced.smc.orderBlockZone[0].toFixed(activePair.pipPrecision)} - {activeTFData.advanced.smc.orderBlockZone[1].toFixed(activePair.pipPrecision)}]
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-600 font-sans">
+                    <div className="text-[11px] text-[var(--muted)] font-sans">
                       FVG Gap: {activeTFData.advanced.smc.fvgZone[0].toFixed(activePair.pipPrecision)} - {activeTFData.advanced.smc.fvgZone[1].toFixed(activePair.pipPrecision)}
                     </div>
                   </div>
 
                   {/* Elliott Wave Card */}
-                  <div className="p-3.5 rounded-xl bg-[#faf8f4] border border-[#e8e2d8] space-y-2">
-                    <span className="text-xs font-bold text-slate-900 block">Elliott Wave Position</span>
-                    <div className="p-2 rounded bg-sky-50 border border-sky-200 text-xs font-mono">
-                      <span className="text-sky-950 font-bold">{activeTFData.advanced.elliott.currentWaveNumber}</span>
+                  <div className="p-3.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--line)] space-y-2">
+                    <span className="text-xs font-bold text-[var(--ink)] block">Elliott Wave Position</span>
+                    <div className="p-2 rounded bg-sky-500/15 border border-sky-500/30 text-xs font-mono">
+                      <span className="text-sky-300 font-bold">{activeTFData.advanced.elliott.currentWaveNumber}</span>
                     </div>
-                    <div className="flex justify-between text-[11px] font-mono text-slate-600">
-                      <span>Target: <strong className="text-emerald-700">{activeTFData.advanced.elliott.waveTarget.toFixed(activePair.pipPrecision)}</strong></span>
-                      <span>SL Invalidation: <strong className="text-rose-700">{activeTFData.advanced.elliott.invalidationLevel.toFixed(activePair.pipPrecision)}</strong></span>
+                    <div className="flex justify-between text-[11px] font-mono text-[var(--muted)]">
+                      <span>Target: <strong className="text-[var(--status-pos)]">{activeTFData.advanced.elliott.waveTarget.toFixed(activePair.pipPrecision)}</strong></span>
+                      <span>SL Invalidation: <strong className="text-[var(--status-neg)]">{activeTFData.advanced.elliott.invalidationLevel.toFixed(activePair.pipPrecision)}</strong></span>
                     </div>
                   </div>
 
                   {/* Wyckoff Card */}
-                  <div className="p-3.5 rounded-xl bg-[#faf8f4] border border-[#e8e2d8] space-y-2">
-                    <span className="text-xs font-bold text-slate-900 block">Wyckoff Schematic</span>
-                    <div className="p-2 rounded bg-purple-50 border border-purple-200 text-xs font-mono">
-                      <span className="text-purple-950 font-bold">{activeTFData.advanced.wyckoff.schematicItem}</span>
+                  <div className="p-3.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--line)] space-y-2">
+                    <span className="text-xs font-bold text-[var(--ink)] block">Wyckoff Schematic</span>
+                    <div className="p-2 rounded bg-purple-500/15 border border-purple-500/30 text-xs font-mono">
+                      <span className="text-purple-300 font-bold">{activeTFData.advanced.wyckoff.schematicItem}</span>
                     </div>
-                    <div className="text-[11px] font-mono text-purple-900 font-bold">
+                    <div className="text-[11px] font-mono text-purple-300 font-bold">
                       Bias: {activeTFData.advanced.wyckoff.institutionalBias.replace(/_/g, ' ')}
                     </div>
                   </div>
                 </div>
 
                 {/* Risk-to-Reward Calculator */}
-                <div className="p-4 rounded-xl bg-[#faf8f4] border border-[#e8e2d8] space-y-3">
+                <div className="p-4 rounded-xl bg-[var(--surface-alt)] border border-[var(--line)] space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Calculator className="w-4 h-4 text-slate-800" />
-                      <span className="text-xs font-bold text-slate-900 font-sans">
+                      <Calculator className="w-4 h-4 text-[var(--ink)]" />
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">
                         Position Sizing & Risk-to-Reward Calculator
                       </span>
                     </div>
-                    <span className="text-xs font-mono text-emerald-800 font-bold">
+                    <span className="text-xs font-mono text-[var(--status-pos)] font-bold">
                       Target RRR: {calculatedRRR}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
                     <div>
-                      <label className="text-[10px] text-slate-500 uppercase font-bold block mb-1">Balance ($)</label>
+                      <label className="text-[10px] text-[var(--muted)] uppercase font-bold block mb-1">Balance ($)</label>
                       <input
                         type="number"
                         value={accountSize}
                         onChange={(e) => setAccountSize(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-[#d8d0c4] rounded-lg text-slate-900 font-bold"
+                        className="w-full px-2.5 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-[var(--ink)] font-bold"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-500 uppercase font-bold block mb-1">Risk %</label>
+                      <label className="text-[10px] text-[var(--muted)] uppercase font-bold block mb-1">Risk %</label>
                       <input
                         type="number"
                         step="0.25"
                         value={riskPercent}
                         onChange={(e) => setRiskPercent(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-[#d8d0c4] rounded-lg text-slate-900 font-bold"
+                        className="w-full px-2.5 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-[var(--ink)] font-bold"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-500 uppercase font-bold block mb-1">Stop (Pips)</label>
+                      <label className="text-[10px] text-[var(--muted)] uppercase font-bold block mb-1">Stop (Pips)</label>
                       <input
                         type="number"
                         value={customStopPips}
                         onChange={(e) => setCustomStopPips(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-[#d8d0c4] rounded-lg text-rose-800 font-bold"
+                        className="w-full px-2.5 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-[var(--status-neg)] font-bold"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-500 uppercase font-bold block mb-1">Take Profit (Pips)</label>
+                      <label className="text-[10px] text-[var(--muted)] uppercase font-bold block mb-1">Take Profit (Pips)</label>
                       <input
                         type="number"
                         value={customTargetPips}
                         onChange={(e) => setCustomTargetPips(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-[#d8d0c4] rounded-lg text-emerald-800 font-bold"
+                        className="w-full px-2.5 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-[var(--status-pos)] font-bold"
                       />
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-white border border-[#e2dcd2] flex flex-wrap items-center justify-between text-xs font-mono">
-                    <span>Max Risk: <strong className="text-slate-900">${riskAmountUsd.toFixed(2)}</strong></span>
-                    <span>Recommended Size: <strong className="text-sky-900">{calculatedLotSize} Lots</strong></span>
-                    <span>Entry: <strong>{activeTFData.execution.recommendedEntry.toFixed(activePair.pipPrecision)}</strong></span>
-                    <span>SL: <strong className="text-rose-700">{activeTFData.execution.stopLoss.toFixed(activePair.pipPrecision)}</strong></span>
-                    <span>TP: <strong className="text-emerald-700">{activeTFData.execution.takeProfit1.toFixed(activePair.pipPrecision)}</strong></span>
+                  <div className="p-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] flex flex-wrap items-center justify-between text-xs font-mono text-[var(--muted)]">
+                    <span>Max Risk: <strong className="text-[var(--ink)]">${riskAmountUsd.toFixed(2)}</strong></span>
+                    <span>Recommended Size: <strong className="text-sky-300">{calculatedLotSize} Lots</strong></span>
+                    <span>Entry: <strong className="text-[var(--ink)]">{activeTFData.execution.recommendedEntry.toFixed(activePair.pipPrecision)}</strong></span>
+                    <span>SL: <strong className="text-[var(--status-neg)]">{activeTFData.execution.stopLoss.toFixed(activePair.pipPrecision)}</strong></span>
+                    <span>TP: <strong className="text-[var(--status-pos)]">{activeTFData.execution.takeProfit1.toFixed(activePair.pipPrecision)}</strong></span>
                   </div>
                 </div>
               </div>

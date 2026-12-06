@@ -294,14 +294,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-[#ffffff] border border-[#e2dcd2] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 text-slate-800 flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 overflow-y-auto">
+      <div className="relative w-full max-w-3xl bg-[var(--surface)] border border-[var(--line)] rounded-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 text-[var(--ink)] flex flex-col max-h-[92vh]">
         
         {/* Header Profile Banner */}
-        <div className="relative bg-[#000000] border-b border-zinc-800 p-5 sm:p-6 text-white flex-shrink-0">
+        <div className="relative bg-[var(--paper)] border-b border-[var(--line)] p-5 sm:p-6 text-[var(--ink)] flex-shrink-0">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-alt)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)] transition cursor-pointer"
             title="Close Profile"
           >
             <X className="w-5 h-5" />
@@ -312,56 +312,56 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <img
                 src={user.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'}
                 alt={user.name}
-                className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl object-cover border-2 border-[#00ffaa]/50 shadow-[0_0_15px_rgba(0,255,170,0.3)] bg-zinc-900"
+                className="w-14 h-14 sm:w-18 sm:h-18 rounded-lg object-cover border-2 border-[var(--accent)]/60 bg-[var(--surface-alt)]"
               />
-              <div className="absolute -bottom-1 -right-1 p-1 bg-[#00ffaa] rounded-full text-black shadow">
+              <div className="absolute -bottom-1 -right-1 p-1 bg-[var(--accent-solid)] rounded-full text-white">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </div>
             </div>
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate font-sans">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[var(--ink)] tracking-tight truncate font-sans">
                   {name || user.name}
                 </h2>
               </div>
-              <p className="text-xs text-zinc-400 font-mono truncate mt-0.5">{user.email}</p>
+              <p className="text-xs text-[var(--muted)] font-mono truncate mt-0.5">{user.email}</p>
               
               {/* Dynamic Real Registration Date */}
-              <div className="flex items-center gap-3 text-[11px] text-zinc-400 mt-2 font-mono flex-wrap">
+              <div className="flex items-center gap-3 text-[11px] text-[var(--muted)] mt-2 font-mono flex-wrap">
                 <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#00ffaa]" /> 
-                  <span>Member since <strong className="text-zinc-200 font-bold">{memberSince}</strong></span>
+                  <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" /> 
+                  <span>Member since <strong className="text-[var(--ink)] font-bold">{memberSince}</strong></span>
                 </span>
               </div>
             </div>
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-zinc-800/80 text-center font-mono">
-            <div className="bg-zinc-900/90 rounded-xl p-2 border border-zinc-800">
-              <div className="text-[10px] text-zinc-400 uppercase tracking-wider">Signals Analyzed</div>
-              <div className="text-sm sm:text-base font-bold text-white mt-0.5">{user.stats.totalSignalsEvaluated}</div>
+          <div className="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-[var(--line)] text-center font-mono">
+            <div className="bg-[var(--surface)] rounded-lg p-2 border border-[var(--line)]">
+              <div className="text-[10px] text-[var(--muted)] uppercase tracking-wider">Signals Analyzed</div>
+              <div className="text-sm sm:text-base font-bold text-[var(--ink)] mt-0.5 tabular-nums">{user.stats.totalSignalsEvaluated}</div>
             </div>
-            <div className="bg-zinc-900/90 rounded-xl p-2 border border-zinc-800">
-              <div className="text-[10px] text-zinc-400 uppercase tracking-wider">Model Win Rate</div>
-              <div className="text-sm sm:text-base font-bold text-[#00ffaa] mt-0.5">{user.stats.winRateEst}%</div>
+            <div className="bg-[var(--surface)] rounded-lg p-2 border border-[var(--line)]">
+              <div className="text-[10px] text-[var(--muted)] uppercase tracking-wider">Model Win Rate</div>
+              <div className="text-sm sm:text-base font-bold text-[var(--accent)] mt-0.5 tabular-nums">{user.stats.winRateEst}%</div>
             </div>
-            <div className="bg-zinc-900/90 rounded-xl p-2 border border-zinc-800">
-              <div className="text-[10px] text-zinc-400 uppercase tracking-wider">Watchlist Pinned</div>
-              <div className="text-sm sm:text-base font-bold text-white mt-0.5">{watchlists.length} Markets</div>
+            <div className="bg-[var(--surface)] rounded-lg p-2 border border-[var(--line)]">
+              <div className="text-[10px] text-[var(--muted)] uppercase tracking-wider">Watchlist Pinned</div>
+              <div className="text-sm sm:text-base font-bold text-[var(--ink)] mt-0.5 tabular-nums">{watchlists.length} Markets</div>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center border-b border-[#e2dcd2] px-4 sm:px-6 bg-[#fbf9f5] gap-1 sm:gap-2 overflow-x-auto scrollbar-none flex-shrink-0">
+        <div className="flex items-center border-b border-[var(--line)] px-4 sm:px-6 bg-[var(--surface-alt)] gap-1 sm:gap-2 overflow-x-auto scrollbar-none flex-shrink-0">
           <button
             onClick={() => setActiveTab('overview')}
             className={`py-3 px-3 sm:px-3.5 text-xs font-bold font-mono transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'overview'
-                ? 'border-emerald-700 text-emerald-800 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] font-extrabold'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <User className="w-3.5 h-3.5" /> Trader Profile
@@ -371,8 +371,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             onClick={() => setActiveTab('strategy')}
             className={`py-3 px-3 sm:px-3.5 text-xs font-bold font-mono transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'strategy'
-                ? 'border-emerald-700 text-emerald-800 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] font-extrabold'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" /> Strategy & Risk
@@ -382,8 +382,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             onClick={() => setActiveTab('watchlists')}
             className={`py-3 px-3 sm:px-3.5 text-xs font-bold font-mono transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'watchlists'
-                ? 'border-emerald-700 text-emerald-800 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] font-extrabold'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <Layers className="w-3.5 h-3.5" /> Watchlists ({watchlists.length})
@@ -393,8 +393,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             onClick={() => setActiveTab('alerts')}
             className={`py-3 px-3 sm:px-3.5 text-xs font-bold font-mono transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'alerts'
-                ? 'border-emerald-700 text-emerald-800 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] font-extrabold'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <Bell className="w-3.5 h-3.5" /> Notifications & Alerts
@@ -409,20 +409,20 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     Trader Display Name
                   </label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600 focus:bg-white transition"
+                    className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-sm font-semibold text-[var(--ink)] outline-none focus:border-[var(--accent)] transition"
                     placeholder="Enter display name"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     Registered Member Since
                   </label>
                   <div className="relative">
@@ -431,9 +431,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       value={memberSince}
                       onChange={(e) => setMemberSince(e.target.value)}
                       placeholder="e.g. August 2026"
-                      className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600 focus:bg-white transition font-mono"
+                      className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-sm font-semibold text-[var(--ink)] outline-none focus:border-[var(--accent)] transition font-mono"
                     />
-                    <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">
+                    <span className="absolute right-3 top-2.5 text-xs text-[var(--muted)] font-mono">
                       (Live Date)
                     </span>
                   </div>
@@ -442,25 +442,25 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     Account Email
                   </label>
                   <input
                     type="email"
                     disabled
                     value={user.email}
-                    className="w-full px-3.5 py-2.5 bg-[#ebe6dc] border border-[#d8d0c4] rounded-xl text-xs text-slate-600 cursor-not-allowed font-mono"
+                    className="w-full px-3.5 py-2.5 bg-[var(--surface-alt)] border border-[var(--line)] rounded-lg text-xs text-[var(--muted)] cursor-not-allowed font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     Primary Market Focus
                   </label>
                   <select
                     value={favoritePair}
                     onChange={(e) => setFavoritePair(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-xs font-bold text-slate-900 outline-none focus:border-emerald-600 transition"
+                    className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none focus:border-[var(--accent)] transition"
                   >
                     {ALL_WATCHLIST_MARKETS.map((m) => (
                       <option key={m.symbol} value={m.symbol}>
@@ -472,7 +472,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                   Macro Trading Thesis & Log Notes
                 </label>
                 <textarea
@@ -480,7 +480,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Record fundamental biases, central bank rate differential projections, key liquidity levels, and upcoming catalyst plans..."
-                  className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-xs text-slate-800 outline-none focus:border-emerald-600 focus:bg-white transition resize-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)] transition resize-none leading-relaxed"
                 />
               </div>
             </div>
@@ -491,7 +491,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="space-y-5">
               {/* Primary Methodology */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 font-mono">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5 font-mono">
                   1. Execution Style & Trading Methodology
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -505,17 +505,17 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       key={style}
                       type="button"
                       onClick={() => setTradingStyle(style)}
-                      className={`p-3 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between ${
+                      className={`p-3 rounded-lg border text-left transition cursor-pointer flex flex-col justify-between ${
                         tradingStyle === style
-                          ? 'bg-emerald-50 border-emerald-600 text-emerald-900 shadow-xs'
-                          : 'bg-[#f6f2ea] border-[#e2dcd2] text-slate-700 hover:border-slate-400'
+                          ? 'bg-[var(--accent-tint)] border-[var(--accent)] text-[var(--ink)]'
+                          : 'bg-[var(--paper)] border-[var(--line)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-[var(--ink)]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold">{style}</span>
-                        {tradingStyle === style && <Check className="w-4 h-4 text-emerald-700" />}
+                        <span className="text-xs font-bold text-[var(--ink)]">{style}</span>
+                        {tradingStyle === style && <Check className="w-4 h-4 text-[var(--accent)]" />}
                       </div>
-                      <span className="text-[10px] text-slate-500 mt-1">{desc}</span>
+                      <span className="text-[10px] text-[var(--muted)] mt-1">{desc}</span>
                     </button>
                   ))}
                 </div>
@@ -524,13 +524,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               {/* Account Currency & Risk Profile */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     2. Base Account Currency
                   </label>
                   <select
                     value={primaryCurrency}
                     onChange={(e) => setPrimaryCurrency(e.target.value as any)}
-                    className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-600 transition"
+                    className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none focus:border-[var(--accent)] transition"
                   >
                     <option value="USD">USD ($ - United States Dollar)</option>
                     <option value="EUR">EUR (€ - Eurozone Euro)</option>
@@ -543,13 +543,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                     3. Risk Per Setup Classification
                   </label>
                   <select
                     value={riskPreference}
                     onChange={(e) => setRiskPreference(e.target.value as any)}
-                    className="w-full px-3.5 py-2.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-600 transition"
+                    className="w-full px-3.5 py-2.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none focus:border-[var(--accent)] transition"
                   >
                     <option value="Conservative (0.5% - 1%)">Conservative (0.5% - 1.0% per trade)</option>
                     <option value="Standard (1% - 2%)">Standard (1.0% - 2.0% per trade)</option>
@@ -561,13 +561,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               {/* Advanced Risk Controls */}
               <div className="grid grid-cols-3 gap-2.5 pt-1">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono truncate">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono truncate">
                     Max Daily Loss
                   </label>
                   <select
                     value={maxDailyLossPercent}
                     onChange={(e) => setMaxDailyLossPercent(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 bg-[#f6f2ea] border border-[#e2dcd2] rounded-lg text-xs font-bold text-slate-800 outline-none"
+                    className="w-full px-2.5 py-2 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none"
                   >
                     <option value={2.0}>2.0% Max Drawdown</option>
                     <option value={3.0}>3.0% Max Drawdown</option>
@@ -577,13 +577,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono truncate">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono truncate">
                     Target R:R Ratio
                   </label>
                   <select
                     value={targetRiskReward}
                     onChange={(e) => setTargetRiskReward(e.target.value)}
-                    className="w-full px-2.5 py-2 bg-[#f6f2ea] border border-[#e2dcd2] rounded-lg text-xs font-bold text-slate-800 outline-none"
+                    className="w-full px-2.5 py-2 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none"
                   >
                     <option value="1:1.5">1:1.5 Minimum R:R</option>
                     <option value="1:2.0">1:2.0 Standard R:R</option>
@@ -594,13 +594,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono truncate">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono truncate">
                     Max Open Trades
                   </label>
                   <select
                     value={maxConcurrentTrades}
                     onChange={(e) => setMaxConcurrentTrades(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 bg-[#f6f2ea] border border-[#e2dcd2] rounded-lg text-xs font-bold text-slate-800 outline-none"
+                    className="w-full px-2.5 py-2 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-bold text-[var(--ink)] outline-none"
                   >
                     <option value={1}>1 Active Position</option>
                     <option value={2}>2 Active Positions</option>
@@ -612,7 +612,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
               {/* Active Trading Sessions Focus */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 font-mono">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5 font-mono">
                   4. Active Trading Session Preferences
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -633,17 +633,17 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                             setPreferredSessions([...preferredSessions, sess.name]);
                           }
                         }}
-                        className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col ${
+                        className={`p-2.5 rounded-lg border text-left transition cursor-pointer flex flex-col ${
                           isSelected
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900 shadow-2xs'
-                            : 'bg-[#f6f2ea] border-[#e2dcd2] text-slate-700 hover:border-slate-400'
+                            ? 'bg-[var(--accent-tint)] border-[var(--accent)] text-[var(--ink)]'
+                            : 'bg-[var(--paper)] border-[var(--line)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-[var(--ink)]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold">{sess.name}</span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-emerald-700" />}
+                          <span className="text-xs font-bold text-[var(--ink)]">{sess.name}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[var(--accent)]" />}
                         </div>
-                        <span className="text-[10px] text-slate-500 font-mono mt-0.5">{sess.time}</span>
+                        <span className="text-[10px] text-[var(--muted)] font-mono mt-0.5">{sess.time}</span>
                       </button>
                     );
                   })}
@@ -651,31 +651,31 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* Interactive Position Sizer & Risk Calculator */}
-              <div className="p-4 rounded-xl bg-[#f7f3ea] border border-[#ded5c6] space-y-3">
+              <div className="p-4 rounded-lg bg-[var(--paper)] border border-[var(--line)] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5 font-mono uppercase">
-                    <Calculator className="w-3.5 h-3.5 text-emerald-700" /> Live Risk Capital Sizer
+                  <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5 font-mono uppercase">
+                    <Calculator className="w-3.5 h-3.5 text-[var(--accent)]" /> Live Risk Capital Sizer
                   </span>
-                  <span className="text-[10px] text-emerald-800 font-bold font-mono bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300">
+                  <span className="text-[10px] text-[var(--accent)] font-bold font-mono bg-[var(--accent-tint)] px-2 py-0.5 rounded border border-[var(--accent)]/30">
                     Auto-Calculated
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                       Account Balance ($)
                     </label>
                     <input
                       type="number"
                       value={calcAccountBalance}
                       onChange={(e) => setCalcAccountBalance(Math.max(100, Number(e.target.value)))}
-                      className="w-full px-3 py-1.5 bg-white border border-[#d5cdc0] rounded-lg text-xs font-bold font-mono text-slate-900 outline-none"
+                      className="w-full px-3 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-bold font-mono text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                       Risk Per Trade (%)
                     </label>
                     <input
@@ -685,12 +685,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       max="10"
                       value={calcRiskPercent}
                       onChange={(e) => setCalcRiskPercent(Number(e.target.value))}
-                      className="w-full px-3 py-1.5 bg-white border border-[#d5cdc0] rounded-lg text-xs font-bold font-mono text-slate-900 outline-none"
+                      className="w-full px-3 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-bold font-mono text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1 font-mono">
                       Stop Loss (Pips)
                     </label>
                     <input
@@ -699,28 +699,28 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       max="300"
                       value={calcStopPips}
                       onChange={(e) => setCalcStopPips(Math.max(1, Number(e.target.value)))}
-                      className="w-full px-3 py-1.5 bg-white border border-[#d5cdc0] rounded-lg text-xs font-bold font-mono text-slate-900 outline-none"
+                      className="w-full px-3 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-bold font-mono text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                     />
                   </div>
                 </div>
 
                 {/* Calculation Outputs */}
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#ded5c6] text-center font-mono">
-                  <div className="bg-white p-2 rounded-lg border border-[#e2dcd2]">
-                    <div className="text-[10px] text-slate-500 uppercase">Capital at Risk</div>
-                    <div className="text-xs font-bold text-rose-700 mt-0.5">
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--line)] text-center font-mono tabular-nums">
+                  <div className="bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)]">
+                    <div className="text-[10px] text-[var(--muted)] uppercase">Capital at Risk</div>
+                    <div className="text-xs font-bold text-[var(--status-neg)] mt-0.5">
                       ${dollarRiskAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
                   </div>
-                  <div className="bg-white p-2 rounded-lg border border-[#e2dcd2]">
-                    <div className="text-[10px] text-slate-500 uppercase">Target Profit ({targetRiskReward})</div>
-                    <div className="text-xs font-bold text-emerald-700 mt-0.5">
+                  <div className="bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)]">
+                    <div className="text-[10px] text-[var(--muted)] uppercase">Target Profit ({targetRiskReward})</div>
+                    <div className="text-xs font-bold text-[var(--status-pos)] mt-0.5">
                       +${expectedProfitAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
                   </div>
-                  <div className="bg-white p-2 rounded-lg border border-[#e2dcd2]">
-                    <div className="text-[10px] text-slate-500 uppercase">Suggested Lot Size</div>
-                    <div className="text-xs font-bold text-slate-900 mt-0.5">
+                  <div className="bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)]">
+                    <div className="text-[10px] text-[var(--muted)] uppercase">Suggested Lot Size</div>
+                    <div className="text-xs font-bold text-[var(--ink)] mt-0.5">
                       {standardLotSize.toFixed(2)} Lots
                     </div>
                   </div>
@@ -734,10 +734,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 font-mono">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] font-mono">
                     Market Watchlist Configuration
                   </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-[var(--muted)] mt-0.5">
                     Click to pin markets. Selected markets stream real-time ticks and appear down in the active market list.
                   </p>
                 </div>
@@ -746,21 +746,21 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSelectAllCategory('MAJORS')}
-                    className="px-2.5 py-1 rounded bg-[#f6f2ea] hover:bg-[#ede6d9] text-[10px] font-mono font-bold text-slate-800 border border-[#e2dcd2] transition cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[var(--paper)] hover:bg-[var(--surface-alt)] text-[10px] font-mono font-bold text-[var(--ink)] border border-[var(--line)] transition cursor-pointer"
                   >
                     Select Majors
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectAllCategory('ALL')}
-                    className="px-2.5 py-1 rounded bg-[#f6f2ea] hover:bg-[#ede6d9] text-[10px] font-mono font-bold text-slate-800 border border-[#e2dcd2] transition cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[var(--paper)] hover:bg-[var(--surface-alt)] text-[10px] font-mono font-bold text-[var(--ink)] border border-[var(--line)] transition cursor-pointer"
                   >
                     Select All
                   </button>
                   <button
                     type="button"
                     onClick={handleClearWatchlist}
-                    className="px-2 py-1 rounded hover:bg-rose-50 text-[10px] font-mono font-bold text-rose-700 border border-transparent transition cursor-pointer"
+                    className="px-2 py-1 rounded hover:bg-[var(--status-neg-bg)] text-[10px] font-mono font-bold text-[var(--status-neg)] border border-transparent transition cursor-pointer"
                   >
                     Reset
                   </button>
@@ -770,13 +770,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               {/* Search & Category Filter */}
               <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 <div className="relative flex-1">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-[var(--muted)]" />
                   <input
                     type="text"
                     value={watchlistSearch}
                     onChange={(e) => setWatchlistSearch(e.target.value)}
                     placeholder="Search Forex pairs, Gold, Oil, Bitcoin, Indices..."
-                    className="w-full pl-8 pr-3 py-1.5 bg-[#f6f2ea] border border-[#e2dcd2] rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-emerald-600 transition"
+                    className="w-full pl-8 pr-3 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-medium text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)] transition"
                   />
                 </div>
 
@@ -788,8 +788,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       onClick={() => setWatchlistCategory(cat)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition cursor-pointer whitespace-nowrap ${
                         watchlistCategory === cat
-                          ? 'bg-emerald-700 text-white'
-                          : 'bg-[#f6f2ea] text-slate-600 hover:text-slate-900'
+                          ? 'bg-[var(--accent-solid)] text-white'
+                          : 'bg-[var(--paper)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]'
                       }`}
                     >
                       {cat}
@@ -804,15 +804,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   const isPinned = watchlists.includes(market.symbol);
                   const quote = quotes.find((q) => q.symbol === market.symbol || q.name === market.symbol);
                   const price = quote?.price ?? market.defaultPrice;
-                  const isPos = (quote?.changePercent ?? 0) >= 0;
 
                   return (
                     <div
                       key={market.symbol}
-                      className={`p-2.5 rounded-xl border transition flex flex-col justify-between ${
+                      className={`p-2.5 rounded-lg border transition flex flex-col justify-between ${
                         isPinned
-                          ? 'bg-emerald-50/70 border-emerald-500/80 shadow-2xs'
-                          : 'bg-[#fbf9f5] border-[#e2dcd2] hover:border-slate-400'
+                          ? 'bg-[var(--accent-tint)] border-[var(--accent)]/60'
+                          : 'bg-[var(--paper)] border-[var(--line)] hover:border-[var(--muted)]'
                       }`}
                     >
                       <div className="flex items-start justify-between">
@@ -820,14 +819,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                           <TradingViewLogo symbol={market.symbol} size="md" />
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-xs text-slate-900">
+                              <span className="font-mono font-bold text-xs text-[var(--ink)]">
                                 {market.symbol}
                               </span>
-                              <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-200 text-slate-700 font-bold">
+                              <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-[var(--surface-alt)] text-[var(--muted)] font-bold border border-[var(--line)]">
                                 {market.category}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-500 truncate max-w-[140px] mt-0.5">
+                            <div className="text-[10px] text-[var(--muted)] truncate max-w-[140px] mt-0.5">
                               {market.name}
                             </div>
                           </div>
@@ -838,8 +837,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                           onClick={() => toggleWatchlistPair(market.symbol)}
                           className={`w-6 h-6 rounded-lg flex items-center justify-center transition cursor-pointer flex-shrink-0 ${
                             isPinned
-                              ? 'bg-emerald-700 text-white hover:bg-emerald-800'
-                              : 'bg-[#ede6d8] text-slate-700 hover:bg-slate-300'
+                              ? 'bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-hover)]'
+                              : 'bg-[var(--surface-alt)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]'
                           }`}
                           title={isPinned ? 'Remove from Watchlist' : 'Add to Watchlist'}
                         >
@@ -847,15 +846,15 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         </button>
                       </div>
 
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#e2dcd2]/80 font-mono">
-                        <div className="text-xs font-bold text-slate-900">
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-[var(--line)] font-mono tabular-nums">
+                        <div className="text-xs font-bold text-[var(--ink)]">
                           {market.symbol === 'US10Y' ? `${price.toFixed(3)}%` : price.toLocaleString()}
                         </div>
                         
                         <button
                           type="button"
                           onClick={() => handleJumpToMarket(market.symbol)}
-                          className="text-[10px] text-emerald-800 hover:text-emerald-950 font-bold flex items-center gap-0.5 hover:underline cursor-pointer"
+                          className="text-[10px] text-[var(--accent)] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
                           title="Select market and load on charts & technical framework"
                         >
                           <span>Analyze</span>
@@ -873,21 +872,21 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {activeTab === 'alerts' && (
             <div className="space-y-4">
               {/* Sound & Audio Volume Controls */}
-              <div className="p-3.5 rounded-xl bg-[#f6f2ea] border border-[#e2dcd2] space-y-2.5">
+              <div className="p-3.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Volume2 className="w-4 h-4 text-emerald-700" />
-                    <span className="text-xs font-bold text-slate-900 font-mono uppercase">
+                    <Volume2 className="w-4 h-4 text-[var(--accent)]" />
+                    <span className="text-xs font-bold text-[var(--ink)] font-mono uppercase">
                       Audio Synthesizer & Volume
                     </span>
                   </div>
-                  <span className="text-xs font-bold font-mono text-emerald-800">
+                  <span className="text-xs font-bold font-mono text-[var(--accent)] tabular-nums">
                     {alerts.soundVolume}%
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                  <VolumeX className="w-3.5 h-3.5 text-[var(--muted)]" />
                   <input
                     type="range"
                     min="0"
@@ -898,9 +897,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       setAlerts({ ...alerts, soundVolume: vol });
                       soundManager.setVolume(vol);
                     }}
-                    className="flex-1 accent-emerald-700 cursor-pointer h-1.5 bg-[#ded5c6] rounded-lg"
+                    className="flex-1 accent-[var(--accent)] cursor-pointer h-1.5 bg-[var(--surface-alt)] rounded-lg"
                   />
-                  <Volume2 className="w-3.5 h-3.5 text-emerald-700" />
+                  <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
                 </div>
 
                 {/* Interactive Audio Test Buttons */}
@@ -908,18 +907,18 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handlePlaySoundTest('BULLISH')}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold font-mono transition flex items-center gap-1.5 cursor-pointer border border-emerald-300"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--status-pos-bg)] hover:bg-[var(--accent)]/20 text-[var(--status-pos)] text-[11px] font-bold font-mono transition flex items-center gap-1.5 cursor-pointer border border-[var(--status-pos)]/30"
                   >
-                    <Play className="w-3 h-3 fill-emerald-800" />
+                    <Play className="w-3 h-3 fill-current" />
                     <span>Test Bullish Chime</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handlePlaySoundTest('BEARISH')}
-                    className="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold font-mono transition flex items-center gap-1.5 cursor-pointer border border-rose-300"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--status-neg-bg)] hover:bg-rose-500/20 text-[var(--status-neg)] text-[11px] font-bold font-mono transition flex items-center gap-1.5 cursor-pointer border border-[var(--status-neg)]/30"
                   >
-                    <Play className="w-3 h-3 fill-rose-800" />
+                    <Play className="w-3 h-3 fill-current" />
                     <span>Test Bearish Chime</span>
                   </button>
                 </div>
@@ -927,78 +926,78 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
               {/* Notification Toggles Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#f6f2ea] border border-[#e2dcd2]">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
                   <div>
-                    <div className="text-xs font-bold text-slate-900">High-Impact Audio Chimes</div>
-                    <div className="text-[10px] text-slate-500">Play instant harmonic tone on release</div>
+                    <div className="text-xs font-bold text-[var(--ink)]">High-Impact Audio Chimes</div>
+                    <div className="text-[10px] text-[var(--muted)]">Play instant harmonic tone on release</div>
                   </div>
                   <input
                     type="checkbox"
                     checked={alerts.highImpactAudio}
                     onChange={(e) => setAlerts({ ...alerts, highImpactAudio: e.target.checked })}
-                    className="w-4 h-4 text-emerald-600 rounded accent-emerald-600 cursor-pointer"
+                    className="w-4 h-4 text-[var(--accent)] rounded accent-[var(--accent)] cursor-pointer"
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#f6f2ea] border border-[#e2dcd2]">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
                   <div>
-                    <div className="text-xs font-bold text-slate-900">Instant Event Popups</div>
-                    <div className="text-[10px] text-slate-500">Show auto-dialog when catalyst releases</div>
+                    <div className="text-xs font-bold text-[var(--ink)]">Instant Event Popups</div>
+                    <div className="text-[10px] text-[var(--muted)]">Show auto-dialog when catalyst releases</div>
                   </div>
                   <input
                     type="checkbox"
                     checked={alerts.instantPopups}
                     onChange={(e) => setAlerts({ ...alerts, instantPopups: e.target.checked })}
-                    className="w-4 h-4 text-emerald-600 rounded accent-emerald-600 cursor-pointer"
+                    className="w-4 h-4 text-[var(--accent)] rounded accent-[var(--accent)] cursor-pointer"
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#f6f2ea] border border-[#e2dcd2]">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
                   <div>
-                    <div className="text-xs font-bold text-slate-900">Daily Macro Morning Briefing</div>
-                    <div className="text-[10px] text-slate-500">Pre-session overview before London open</div>
+                    <div className="text-xs font-bold text-[var(--ink)]">Daily Macro Morning Briefing</div>
+                    <div className="text-[10px] text-[var(--muted)]">Pre-session overview before London open</div>
                   </div>
                   <input
                     type="checkbox"
                     checked={alerts.dailySummary}
                     onChange={(e) => setAlerts({ ...alerts, dailySummary: e.target.checked })}
-                    className="w-4 h-4 text-emerald-600 rounded accent-emerald-600 cursor-pointer"
+                    className="w-4 h-4 text-[var(--accent)] rounded accent-[var(--accent)] cursor-pointer"
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#f6f2ea] border border-[#e2dcd2]">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
                   <div>
-                    <div className="text-xs font-bold text-slate-900">Filter by Pinned Watchlists Only</div>
-                    <div className="text-[10px] text-slate-500">Only alert for active pinned currency pairs</div>
+                    <div className="text-xs font-bold text-[var(--ink)]">Filter by Pinned Watchlists Only</div>
+                    <div className="text-[10px] text-[var(--muted)]">Only alert for active pinned currency pairs</div>
                   </div>
                   <input
                     type="checkbox"
                     checked={alerts.watchlistOnly ?? false}
                     onChange={(e) => setAlerts({ ...alerts, watchlistOnly: e.target.checked })}
-                    className="w-4 h-4 text-emerald-600 rounded accent-emerald-600 cursor-pointer"
+                    className="w-4 h-4 text-[var(--accent)] rounded accent-[var(--accent)] cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Notification Activity Feed */}
               <div className="pt-2">
-                <div className="flex items-center justify-between pb-2 border-b border-[#e2dcd2]">
-                  <div className="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-slate-500" />
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <div className="text-xs font-bold text-[var(--ink)] uppercase font-mono tracking-wider flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[var(--muted)]" />
                     <span>Recent Macro Alerts ({notificationHistory.length})</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleMarkAllAlertsRead}
-                      className="text-[10px] font-mono text-emerald-800 hover:text-emerald-950 font-bold cursor-pointer"
+                      className="text-[10px] font-mono text-[var(--accent)] hover:underline font-bold cursor-pointer"
                     >
                       Mark all read
                     </button>
                     <button
                       type="button"
                       onClick={handleClearAlertHistory}
-                      className="text-[10px] font-mono text-rose-700 hover:text-rose-900 font-bold cursor-pointer"
+                      className="text-[10px] font-mono text-[var(--status-neg)] hover:underline font-bold cursor-pointer"
                     >
                       Clear history
                     </button>
@@ -1007,7 +1006,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
                 <div className="space-y-2 mt-2 max-h-40 overflow-y-auto scrollbar-thin">
                   {notificationHistory.length === 0 ? (
-                    <div className="text-center py-4 text-xs text-slate-400 font-mono">
+                    <div className="text-center py-4 text-xs text-[var(--muted)] font-mono">
                       No notifications recorded yet.
                     </div>
                   ) : (
@@ -1016,22 +1015,22 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         key={item.id}
                         className={`p-2.5 rounded-lg border transition text-xs ${
                           item.isRead
-                            ? 'bg-[#faf7f0] border-[#e2dcd2] text-slate-600'
-                            : 'bg-emerald-50/60 border-emerald-300 text-slate-900 font-medium'
+                            ? 'bg-[var(--paper)] border-[var(--line)] text-[var(--muted)]'
+                            : 'bg-[var(--accent-tint)] border-[var(--accent)]/40 text-[var(--ink)] font-medium'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
                             <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold font-mono ${
-                              item.impact === 'HIGH' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                              item.impact === 'HIGH' ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)]' : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)]'
                             }`}>
                               {item.impact}
                             </span>
-                            <span className="font-bold">{item.title}</span>
+                            <span className="font-bold text-[var(--ink)]">{item.title}</span>
                           </div>
-                          <span className="text-[10px] text-slate-400 font-mono">{item.timestamp}</span>
+                          <span className="text-[10px] text-[var(--muted)] font-mono">{item.timestamp}</span>
                         </div>
-                        <p className="text-[11px] text-slate-600 mt-1 leading-snug">{item.message}</p>
+                        <p className="text-[11px] text-[var(--muted)] mt-1 leading-snug">{item.message}</p>
                       </div>
                     ))
                   )}
@@ -1043,18 +1042,18 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 px-6 border-t border-[#e2dcd2] bg-[#fbf9f5] flex items-center justify-between flex-shrink-0">
+        <div className="p-4 px-6 border-t border-[var(--line)] bg-[var(--surface-alt)] flex items-center justify-between flex-shrink-0">
           <button
             type="button"
             onClick={logout}
-            className="text-xs text-rose-700 hover:text-rose-800 font-bold flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-rose-50 border border-transparent hover:border-rose-200 transition cursor-pointer"
+            className="text-xs text-[var(--status-neg)] font-bold flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-[var(--status-neg-bg)] border border-transparent hover:border-[var(--status-neg)]/30 transition cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Sign Out
           </button>
 
           <div className="flex items-center gap-2">
             {savedSuccess && (
-              <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 animate-fade-in font-mono">
+              <span className="text-xs text-[var(--accent)] font-bold flex items-center gap-1 animate-fade-in font-mono">
                 <Check className="w-3.5 h-3.5" /> Profile & Settings Saved!
               </span>
             )}
@@ -1062,7 +1061,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-lg bg-[var(--accent-solid)] hover:bg-[var(--accent-hover)] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" /> Save Changes
             </button>

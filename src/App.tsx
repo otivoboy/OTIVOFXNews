@@ -596,8 +596,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full min-w-full bg-[#f3ede2] text-[#1e293b] flex flex-col selection:bg-emerald-600/20 selection:text-emerald-900">
-      {/* 0. 3D Kinetic Isometric Cubes Preloader */}
+    <div className="min-h-screen w-full bg-[var(--paper)] text-[var(--ink)] flex flex-col selection:bg-[var(--accent-tint)] selection:text-[var(--accent)]">
+      {/* 0. Preloader */}
       {isPreloaderMounted && <Preloader fadeOut={!showPreloader} />}
 
       {/* 1. Header */}
@@ -622,7 +622,7 @@ export default function App() {
         isDerivConnected={isDerivConnected}
       />
 
-      {/* 3. Horizontal Macro Event Strip / Economic Calendar (Hidden on Macro Playbook, Sentiment, and News Feed pages) */}
+      {/* 3. Macro Event Strip / Economic Calendar */}
       {!['playbook', 'sentiment', 'news', 'technical'].includes(activePage) && (
         <EventStrip
           events={events}
@@ -636,15 +636,14 @@ export default function App() {
       )}
 
       {/* 4. Main Workspace Layout */}
-      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 xl:px-10 py-4 space-y-5">
+      <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-6 space-y-6">
         {/* PAGE 1: Macro & Calendar Hub */}
         {activePage === 'macro' && (
           <>
             {selectedEvent && evaluationResult ? (
               <>
-                {/* ROW 1: Core Event Hub & Multi-Market Impact Matrix (2-Column Grid) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch w-full">
-                  {/* Left Column: Event Headline, Forecast & What-If Sandbox */}
+                {/* ROW 1: Core Event Hub & Multi-Market Impact Matrix */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
                   <div className="lg:col-span-5 w-full">
                     <EventDetails
                       event={selectedEvent}
@@ -656,7 +655,6 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Right Column: Multi-Market Impact Matrix & Trade Engine */}
                   <div className="lg:col-span-7 w-full">
                     <ImpactMatrix
                       evaluationResult={evaluationResult}
@@ -668,7 +666,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* ROW 2: 5-Pillar Macro Confirmation Architecture & 3-Phase Execution Workflow (Full Width) */}
+                {/* ROW 2: 5-Pillar Macro Confirmation & 3-Phase Workflow */}
                 {evaluationResult.confirmationPillars && (
                   <div className="w-full">
                     <MacroPillarsConfirmationLab
@@ -678,9 +676,8 @@ export default function App() {
                   </div>
                 )}
 
-                {/* ROW 3: Econometric Expectation Model & Event Decision Checklist (Balanced 2-Column Grid) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch w-full">
-                  {/* Left Column: Econometric Expectation Engine & Factor Decomposition */}
+                {/* ROW 3: Econometric Expectation Model & Confirmation Checklist */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
                   {evaluationResult.mathematicalExpectation && (
                     <div className="lg:col-span-6 w-full">
                       <EconometricExpectationCard
@@ -690,7 +687,6 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* Right Column: Event Confirmation Checklist & Rules Matrix */}
                   <div className="lg:col-span-6 w-full">
                     <ConfirmationChecklistCard
                       checklist={evaluationResult.checklist}
@@ -704,7 +700,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* ROW 4: OTIVO AI Deep Synthesis & Tactical Playbook (Full Width) */}
+                {/* ROW 4: Macro Synthesis & Tactical Playbook */}
                 {evaluationResult.aiSynthesis && (
                   <div className="w-full">
                     <AiSynthesisCard aiSynthesis={evaluationResult.aiSynthesis} />
@@ -712,8 +708,8 @@ export default function App() {
                 )}
               </>
             ) : (
-              <div className="flex items-center justify-center h-64 border border-dashed border-slate-800 rounded-xl bg-[#080d15] text-slate-400">
-                <span>Loading macroeconomic calendar streams...</span>
+              <div className="flex items-center justify-between p-6 border border-[var(--line)] rounded-[6px] bg-[var(--surface)] text-[var(--muted)] text-[14px]">
+                <span>Loading economic calendar data. Select an event once the schedule appears.</span>
               </div>
             )}
           </>
@@ -721,7 +717,7 @@ export default function App() {
 
         {/* PAGE 2: Central Bank & Macroeconomic Transmission Playbook */}
         {activePage === 'playbook' && (
-          <div className="w-full animate-in fade-in duration-200">
+          <div className="w-full">
             <MacroKnowledgePlaybookSection
               onSelectEventTopic={(code) => {
                 const matchedEvent = events.find(e => e.eventType === code || e.title.toUpperCase().includes(code));
@@ -739,34 +735,34 @@ export default function App() {
 
         {/* PAGE 3: Technical Analysis Engine (OTIVO TV) */}
         {activePage === 'technical' && (
-          <div className="w-full max-w-4xl mx-auto py-12 px-4 animate-in fade-in duration-200">
-            <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-2xl p-8 sm:p-12 shadow-sm text-center">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-emerald-200 shadow-xs">
-                <Tv className="w-8 h-8" />
+          <div className="w-full max-w-3xl py-6">
+            <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[6px] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-[var(--muted)] text-[13px]">
+                <Tv className="w-4 h-4" />
+                <span>Technical workspace</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 tracking-tight">
-                OTIVO TV Live Technical Analysis
+              <h2 className="text-[24px] font-semibold text-[var(--ink)] leading-tight">
+                Live charting is hosted on OTIVO TV
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-                The institutional technical analysis engine, live market charts, and real-time streaming are hosted at{' '}
-                <span className="font-semibold text-emerald-700">otivotv.netlify.app</span>.
+              <p className="text-[14px] text-[var(--muted)] max-w-[70ch] leading-normal">
+                Open the external charting workspace at otivotv.netlify.app to inspect multi-timeframe price structure, or return to the economic calendar.
               </p>
-              
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="https://otivotv.netlify.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm rounded-xl transition shadow-sm hover:shadow"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--accent-solid)] hover:bg-[var(--accent-hover)] text-white font-medium text-[14px] rounded-[6px] transition-colors duration-150"
                 >
-                  <span>Open otivotv.netlify.app</span>
+                  <span>Open OTIVO TV</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button
                   onClick={() => setActivePage('macro')}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#f6f2ea] hover:bg-[#ede6d9] text-slate-700 font-semibold text-sm rounded-xl border border-[#e2dcd2] transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--surface-alt)] hover:bg-[var(--paper)] text-[var(--ink)] font-medium text-[14px] rounded-[6px] border border-[var(--line)] transition-colors duration-150 cursor-pointer"
                 >
-                  <span>Return to Macro Calendar</span>
+                  <span>Return to calendar</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -774,9 +770,9 @@ export default function App() {
           </div>
         )}
 
-        {/* PAGE 3: Live Community & Institutional Market Sentiment */}
+        {/* PAGE 4: Live Community & Institutional Market Sentiment */}
         {activePage === 'sentiment' && (
-          <div className="w-full animate-in fade-in duration-200">
+          <div className="w-full">
             <MarketSentimentSection
               quotes={quotes}
               selectedAssetSymbol={selectedAssetSymbol}
@@ -786,9 +782,9 @@ export default function App() {
           </div>
         )}
 
-        {/* PAGE 4: Raw Market Data & News Intelligence Feed */}
+        {/* PAGE 5: Raw Market Data & News Intelligence Feed */}
         {activePage === 'news' && (
-          <div className="w-full animate-in fade-in duration-200">
+          <div className="w-full">
             <MarketIntelSection
               selectedAssetSymbol={selectedAssetSymbol}
               onLogEvent={(message, category, level, details) => addLog(level, category, message, details)}

@@ -83,7 +83,7 @@ export const TechnicalGauge: React.FC<TechnicalGaugeProps> = ({
   return (
     <div className="flex flex-col items-center justify-between text-center select-none w-full">
       {/* Title */}
-      <div className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight mb-2">
+      <div className="text-xs sm:text-sm font-bold text-[var(--ink)] tracking-tight mb-2">
         {title}
       </div>
 
@@ -106,8 +106,8 @@ export const TechnicalGauge: React.FC<TechnicalGaugeProps> = ({
               <stop offset="100%" stopColor="#f97316" />
             </linearGradient>
             <linearGradient id="gaugeGradN" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#94a3b8" />
-              <stop offset="100%" stopColor="#cbd5e1" />
+              <stop offset="0%" stopColor="#475569" />
+              <stop offset="100%" stopColor="#64748b" />
             </linearGradient>
             <linearGradient id="gaugeGradB" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#4ade80" />
@@ -162,9 +162,9 @@ export const TechnicalGauge: React.FC<TechnicalGaugeProps> = ({
           {isHero && (
             <>
               <text x={cx - radius - 20} y={cy + 8} className="text-[10px] font-sans fill-slate-400 font-semibold" textAnchor="middle">Strong Sell</text>
-              <text x={cx - 52} y={cy - radius + 12} className="text-[10px] font-sans fill-slate-500 font-medium" textAnchor="middle">Sell</text>
-              <text x={cx} y={cy - radius - 8} className="text-[11px] font-sans fill-slate-600 font-semibold" textAnchor="middle">Neutral</text>
-              <text x={cx + 52} y={cy - radius + 12} className="text-[10px] font-sans fill-slate-500 font-medium" textAnchor="middle">Buy</text>
+              <text x={cx - 52} y={cy - radius + 12} className="text-[10px] font-sans fill-slate-400 font-medium" textAnchor="middle">Sell</text>
+              <text x={cx} y={cy - radius - 8} className="text-[11px] font-sans fill-slate-300 font-semibold" textAnchor="middle">Neutral</text>
+              <text x={cx + 52} y={cy - radius + 12} className="text-[10px] font-sans fill-slate-400 font-medium" textAnchor="middle">Buy</text>
               <text x={cx + radius + 20} y={cy + 8} className="text-[10px] font-sans fill-slate-400 font-semibold" textAnchor="middle">Strong Buy</text>
             </>
           )}
@@ -177,12 +177,11 @@ export const TechnicalGauge: React.FC<TechnicalGaugeProps> = ({
             {/* Needle Line/Polygon */}
             <polygon
               points={`-3,0 0,-${radius - 4} 3,0 0,6`}
-              fill="#1e293b"
-              className="drop-shadow-xs"
+              fill="#E6E9EF"
             />
             {/* Pivot Center Circles */}
-            <circle cx="0" cy="0" r={isHero ? 7 : 5} fill="#0f172a" />
-            <circle cx="0" cy="0" r={isHero ? 3 : 2} fill="#ffffff" />
+            <circle cx="0" cy="0" r={isHero ? 7 : 5} fill="#E6E9EF" />
+            <circle cx="0" cy="0" r={isHero ? 3 : 2} fill="#0B0E14" />
           </g>
         </svg>
       </div>
@@ -190,27 +189,27 @@ export const TechnicalGauge: React.FC<TechnicalGaugeProps> = ({
       {/* Action Badge Pill */}
       <div className="mt-1 flex flex-col items-center">
         <span
-          className={`px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm tracking-wide uppercase transition-all duration-300 ${badgeStyle}`}
+          className={`px-4 py-1.5 rounded font-bold text-xs sm:text-sm tracking-wide uppercase transition-all duration-150 ${badgeStyle}`}
         >
           {label}
         </span>
 
         {/* Breakdown Counts if provided */}
         {(buyCount !== undefined || sellCount !== undefined || neutralCount !== undefined) && (
-          <div className="flex items-center gap-2 mt-2 text-[11px] font-mono text-slate-500">
+          <div className="flex items-center gap-2 mt-2 text-[11px] font-mono text-[var(--muted)]">
             {buyCount !== undefined && (
-              <span className="text-emerald-700 font-semibold">
-                Buy: <strong className="text-slate-900">{buyCount}</strong>
+              <span className="text-[var(--status-pos)] font-semibold">
+                Buy: <strong className="text-[var(--ink)]">{buyCount}</strong>
               </span>
             )}
             {neutralCount !== undefined && (
-              <span className="text-slate-600 font-semibold">
-                Neutral: <strong className="text-slate-900">{neutralCount}</strong>
+              <span className="text-[var(--muted)] font-semibold">
+                Neutral: <strong className="text-[var(--ink)]">{neutralCount}</strong>
               </span>
             )}
             {sellCount !== undefined && (
-              <span className="text-rose-700 font-semibold">
-                Sell: <strong className="text-slate-900">{sellCount}</strong>
+              <span className="text-[var(--status-neg)] font-semibold">
+                Sell: <strong className="text-[var(--ink)]">{sellCount}</strong>
               </span>
             )}
           </div>

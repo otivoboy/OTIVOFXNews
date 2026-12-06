@@ -73,14 +73,14 @@ export const TechnicalQuotesTable: React.FC<TechnicalQuotesTableProps> = ({
   }, [precision, pipFactor]);
 
   return (
-    <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-xs">
-      <div className="px-4 py-3 bg-[#faf8f4] border-b border-[#e2dcd2] flex items-center justify-between">
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl overflow-hidden">
+      <div className="px-4 py-3 bg-[var(--surface-alt)] border-b border-[var(--line)] flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 font-sans">
+          <h3 className="text-sm sm:text-base font-bold text-[var(--ink)] font-sans">
             {assetName} Quotes
           </h3>
-          <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">
-            <Radio className="w-3 h-3 animate-pulse text-emerald-600" />
+          <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--status-pos-bg)] text-[var(--status-pos)] font-bold border border-emerald-500/30">
+            <Radio className="w-3 h-3 text-[var(--status-pos)]" />
             LIVE FEED
           </span>
         </div>
@@ -89,7 +89,7 @@ export const TechnicalQuotesTable: React.FC<TechnicalQuotesTableProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs font-sans">
           <thead>
-            <tr className="bg-[#f4efe6] text-slate-700 font-semibold border-b border-[#e2dcd2] text-[11px]">
+            <tr className="bg-[var(--paper)] text-[var(--muted)] font-semibold border-b border-[var(--line)] text-[11px]">
               <th className="py-2.5 px-3">Exchange</th>
               <th className="py-2.5 px-3 text-right">Last</th>
               <th className="py-2.5 px-3 text-right">Bid</th>
@@ -100,54 +100,54 @@ export const TechnicalQuotesTable: React.FC<TechnicalQuotesTableProps> = ({
               <th className="py-2.5 px-3 text-right">Time</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#eee8dc] text-slate-800 font-mono">
+          <tbody className="divide-y divide-[var(--line)] text-[var(--ink)] font-mono">
             {rows.map((row, idx) => {
               const isTick = tickingIdx === idx;
               const isPositive = row.chgPct >= 0;
               return (
                 <tr
                   key={idx}
-                  className={`hover:bg-[#faf7f0] transition-colors ${
-                    isTick ? (isPositive ? 'bg-emerald-50/80' : 'bg-rose-50/80') : ''
+                  className={`hover:bg-[var(--surface-alt)] transition-colors ${
+                    isTick ? (isPositive ? 'bg-emerald-500/10' : 'bg-rose-500/10') : ''
                   }`}
                 >
                   <td className="py-2.5 px-3 font-sans font-medium flex items-center gap-2">
                     {row.isRealtimeFlag ? (
-                      <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-block w-2 h-2 rounded-full bg-[var(--status-pos)]" />
                     ) : (
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-300" />
+                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--muted)]" />
                     )}
-                    <span className={row.isRealtimeFlag ? 'font-bold text-slate-900' : 'text-slate-700'}>
+                    <span className={row.isRealtimeFlag ? 'font-bold text-[var(--ink)]' : 'text-[var(--muted)]'}>
                       {row.exchange}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-right font-bold text-slate-900">
+                  <td className="py-2.5 px-3 text-right font-bold text-[var(--ink)]">
                     {row.last.toFixed(precision)}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-slate-600">
+                  <td className="py-2.5 px-3 text-right text-[var(--muted)]">
                     {row.bid.toFixed(precision)}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-slate-600">
+                  <td className="py-2.5 px-3 text-right text-[var(--muted)]">
                     {row.ask.toFixed(precision)}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-slate-700">
+                  <td className="py-2.5 px-3 text-right text-[var(--muted)]">
                     {row.volume > 0 ? row.volume.toLocaleString() : '0'}
                   </td>
                   <td className="py-2.5 px-3 text-right">
                     <span
                       className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-bold ${
                         isPositive
-                          ? 'text-emerald-700 bg-emerald-50 border border-emerald-200'
-                          : 'text-rose-700 bg-rose-50 border border-rose-200'
+                          ? 'text-[var(--status-pos)] bg-[var(--status-pos-bg)] border border-emerald-500/30'
+                          : 'text-[var(--status-neg)] bg-[var(--status-neg-bg)] border border-rose-500/30'
                       }`}
                     >
                       {isPositive ? '+' : ''}{row.chgPct.toFixed(2)}%
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-center text-slate-600 text-[11px]">
+                  <td className="py-2.5 px-3 text-center text-[var(--muted)] text-[11px]">
                     {row.currency}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-slate-500 text-[11px]">
+                  <td className="py-2.5 px-3 text-right text-[var(--muted)] text-[11px]">
                     {row.time}
                   </td>
                 </tr>

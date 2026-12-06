@@ -750,92 +750,90 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
   const getMoodColor = (mood: MarketSentimentProfile['baseScore'] extends number ? any : any) => {
     switch (mood) {
       case 'EXTREME_BULLISH':
-        return 'text-emerald-900 bg-emerald-100 border-emerald-300';
       case 'BULLISH':
-        return 'text-emerald-800 bg-emerald-50 border-emerald-200';
+        return 'text-[var(--status-pos)] bg-[var(--status-pos-bg)] border-[var(--status-pos)]/30';
       case 'NEUTRAL':
-        return 'text-amber-900 bg-amber-50 border-amber-200';
+        return 'text-[var(--status-warn)] bg-[var(--status-warn-bg)] border-[var(--status-warn)]/30';
       case 'BEARISH':
-        return 'text-rose-800 bg-rose-50 border-rose-200';
       case 'EXTREME_BEARISH':
-        return 'text-rose-950 bg-rose-100 border-rose-300';
+        return 'text-[var(--status-neg)] bg-[var(--status-neg-bg)] border-[var(--status-neg)]/30';
       default:
-        return 'text-slate-800 bg-slate-100 border-slate-300';
+        return 'text-[var(--muted)] bg-[var(--surface-alt)] border-[var(--line)]';
     }
   };
 
   return (
-    <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-sm">
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded-lg overflow-hidden text-[var(--ink)]">
       {/* SECTION HEADER BANNER */}
-      <div className="bg-[#faf8f4] p-4 sm:p-5 border-b border-[#e2dcd2] flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[var(--surface-alt)] p-4 sm:p-5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-sans tracking-wide">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--ink)] font-sans tracking-wide">
               Live Community & Institutional Market Sentiment
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#f0eae0] text-slate-700 border border-[#dcd2c4]">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] tabular-nums">
               Tick #{liveTickCounter} • {liveLastUpdated}
             </span>
           </div>
-          <p className="text-xs text-slate-600 mt-0.5 font-sans">
+          <p className="text-xs text-[var(--muted)] mt-0.5 font-sans">
             Real-Time Deriv WebSocket Prices • Quantitative Orderflow • Interactive Community Voting & Narrative Signals
           </p>
         </div>
 
         {/* TOP NAVIGATION TABS */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#f3ede2] rounded-lg border border-[#ded5c6]">
+        <div className="flex items-center gap-1.5 p-1 bg-[var(--paper)] rounded-lg border border-[var(--line)] overflow-x-auto max-w-full">
           <button
             onClick={() => setActiveTab('PATH1')}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeTab === 'PATH1'
-                ? 'bg-[#ffffff] text-slate-900 shadow-2xs border border-[#d5cdc0]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--line)]'
+                : 'text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
-            <Compass className="w-3.5 h-3.5 text-emerald-700" />
+            <Compass className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>Path 1: Measuring & Analysis</span>
           </button>
           <button
             onClick={() => setActiveTab('COMMUNITY')}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeTab === 'COMMUNITY'
-                ? 'bg-[#ffffff] text-slate-900 shadow-2xs border border-[#d5cdc0]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--line)]'
+                : 'text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
-            <Vote className="w-3.5 h-3.5 text-sky-700" />
+            <Vote className="w-3.5 h-3.5 text-sky-400" />
             <span>Live Trader Barometer</span>
           </button>
           <button
             onClick={() => setActiveTab('PATH2')}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeTab === 'PATH2'
-                ? 'bg-[#ffffff] text-slate-900 shadow-2xs border border-[#d5cdc0]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--line)]'
+                : 'text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
-            <Megaphone className="w-3.5 h-3.5 text-purple-700" />
+            <Megaphone className="w-3.5 h-3.5 text-purple-400" />
             <span>Path 2: Shaping & Influence</span>
           </button>
           <button
             onClick={() => setActiveTab('MATRIX')}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeTab === 'MATRIX'
-                ? 'bg-[#ffffff] text-slate-900 shadow-2xs border border-[#d5cdc0]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--line)]'
+                : 'text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-amber-700" />
+            <Layers className="w-3.5 h-3.5 text-[var(--status-warn)]" />
             <span>Cross-Market Matrix</span>
           </button>
         </div>
       </div>
 
       {/* MARKET TYPE FILTER BAR */}
-      <div className="p-3 bg-[#fcfaf5] border-b border-[#e2dcd2] flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3 bg-[var(--paper)] border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
-          <span className="text-[11px] font-mono text-slate-500 uppercase font-bold mr-1 flex items-center gap-1">
-            <Filter className="w-3 h-3 text-slate-500" />
+          <span className="text-[11px] font-mono text-[var(--muted)] uppercase font-bold mr-1 flex items-center gap-1">
+            <Filter className="w-3 h-3 text-[var(--muted)]" />
             Filter:
           </span>
           {[
@@ -849,10 +847,10 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
             <button
               key={tab.id}
               onClick={() => setSelectedMarketType(tab.id as SentimentMarketType)}
-              className={`px-2.5 py-1 text-xs font-mono rounded-lg transition cursor-pointer font-medium ${
+              className={`px-2.5 py-1 text-xs font-mono rounded-lg transition cursor-pointer font-medium whitespace-nowrap ${
                 selectedMarketType === tab.id
-                  ? 'bg-emerald-100 text-emerald-950 font-bold border border-emerald-300 shadow-2xs'
-                  : 'bg-[#ffffff] text-slate-600 border border-[#e2dcd2] hover:bg-[#ede6d9] hover:text-slate-900'
+                  ? 'bg-[var(--accent-tint)] text-[var(--accent)] font-bold border border-[var(--accent)]/40'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)]'
               }`}
             >
               {tab.label}
@@ -862,20 +860,20 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
 
         {/* Quick Search */}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search live asset (SPX, Gold, EUR, BTC)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-8 pr-3 py-1 bg-[#ffffff] border border-[#d8d0c4] rounded-lg text-xs font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500 w-48 sm:w-56"
+            className="pl-8 pr-3 py-1 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-mono text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] w-48 sm:w-56"
           />
         </div>
       </div>
 
       {/* ASSET SELECTOR CHIPS WITH LIVE TICK COLORS */}
-      <div className="px-3.5 sm:px-5 py-2.5 bg-[#ffffff] border-b border-[#e2dcd2] flex items-center gap-2 overflow-x-auto scrollbar-thin">
-        <span className="text-[10px] font-mono uppercase text-slate-400 font-bold flex-shrink-0">Live Assets:</span>
+      <div className="px-3.5 sm:px-5 py-2.5 bg-[var(--surface)] border-b border-[var(--line)] flex items-center gap-2 overflow-x-auto scrollbar-thin">
+        <span className="text-[10px] font-mono uppercase text-[var(--muted)] font-bold flex-shrink-0">Live Assets:</span>
         {filteredProfiles.map((p) => {
           const isSelected = p.id === activeProfile.id;
           const isPositive = p.liveChangePercent >= 0;
@@ -886,24 +884,26 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                 setSelectedProfileId(p.id);
                 onSelectAsset?.(p.quoteSymbol);
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition flex items-center gap-2 cursor-pointer flex-shrink-0 border ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition flex items-center gap-2 cursor-pointer flex-shrink-0 border tabular-nums ${
                 isSelected
-                  ? 'bg-slate-900 text-white border-slate-900 shadow-xs font-bold'
-                  : 'bg-[#faf8f4] text-slate-700 border-[#e2dcd2] hover:border-slate-400'
+                  ? 'bg-[var(--accent-solid)] text-white border-[var(--accent-solid)] font-bold'
+                  : 'bg-[var(--paper)] text-[var(--muted)] border-[var(--line)] hover:border-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
               <span>{p.symbol}</span>
               {p.quote && (
-                <span className={`text-[10px] font-bold font-mono ${isPositive ? 'text-emerald-500' : 'text-rose-400'}`}>
+                <span className={`text-[10px] font-bold font-mono ${
+                  isSelected ? 'text-white/90' : isPositive ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'
+                }`}>
                   {isPositive ? '+' : ''}{p.liveChangePercent.toFixed(2)}%
                 </span>
               )}
               <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
                 p.compositeScore >= 60
-                  ? 'bg-emerald-100 text-emerald-900'
+                  ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)]'
                   : p.compositeScore <= 40
-                  ? 'bg-rose-100 text-rose-900'
-                  : 'bg-amber-100 text-amber-900'
+                  ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)]'
+                  : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)]'
               }`}>
                 {p.compositeScore}%
               </span>
@@ -918,51 +918,51 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
       {activeTab === 'PATH1' && (
         <div className="p-4 sm:p-5 space-y-5">
           {/* Active Asset Overview Card with Live Deriv Price & Vote Bar */}
-          <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-14 h-14 rounded-xl bg-[#ffffff] border border-[#e2dcd2] flex flex-col items-center justify-center font-mono shadow-2xs">
-                <span className="text-[9px] text-slate-500 font-bold uppercase">LIVE SCORE</span>
+              <div className="w-14 h-14 rounded-lg bg-[var(--surface)] border border-[var(--line)] flex flex-col items-center justify-center font-mono tabular-nums">
+                <span className="text-[9px] text-[var(--muted)] font-bold uppercase">LIVE SCORE</span>
                 <span className={`text-lg font-bold ${
                   activeProfile.compositeScore >= 60
-                    ? 'text-emerald-700'
+                    ? 'text-[var(--status-pos)]'
                     : activeProfile.compositeScore <= 40
-                    ? 'text-rose-700'
-                    : 'text-amber-700'
+                    ? 'text-[var(--status-neg)]'
+                    : 'text-[var(--status-warn)]'
                 }`}>
                   {activeProfile.compositeScore}
                 </span>
-                <span className="text-[8px] text-slate-400 font-mono">/ 100</span>
+                <span className="text-[8px] text-[var(--muted)] font-mono">/ 100</span>
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base font-bold text-slate-900 font-sans">{activeProfile.symbol}</h3>
+                  <h3 className="text-base font-bold text-[var(--ink)] font-sans">{activeProfile.symbol}</h3>
                   <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${getMoodColor(activeProfile.compositeMood)}`}>
                     {activeProfile.compositeMood.replace(/_/g, ' ')}
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--line)] font-bold">
                     FLOW: {activeProfile.institutionalFlow}
                   </span>
                   {activeProfile.quote && (
-                    <span className="text-xs font-mono font-bold text-slate-900 px-2 py-0.5 bg-white rounded border border-[#e2dcd2]">
+                    <span className="text-xs font-mono font-bold text-[var(--ink)] px-2 py-0.5 bg-[var(--surface)] rounded border border-[var(--line)] tabular-nums">
                       Price: {activeProfile.quote.price.toFixed(activeProfile.quote.precision || 2)} ({activeProfile.liveChangePercent >= 0 ? '+' : ''}{activeProfile.liveChangePercent.toFixed(2)}%)
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-600 font-sans mt-0.5">{activeProfile.name}</p>
+                <p className="text-xs text-[var(--muted)] font-sans mt-0.5">{activeProfile.name}</p>
               </div>
             </div>
 
             {/* Quick Live Voting Widget on Path 1 */}
-            <div className="flex items-center gap-2 bg-[#ffffff] p-2 rounded-xl border border-[#ded5c6] shadow-2xs">
-              <span className="text-[10px] font-mono uppercase text-slate-500 font-bold hidden sm:inline">
+            <div className="flex items-center gap-2 bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)] flex-wrap">
+              <span className="text-[10px] font-mono uppercase text-[var(--muted)] font-bold hidden sm:inline">
                 Your Live Vote:
               </span>
               <button
                 onClick={() => handleVote('BULL')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer tabular-nums ${
                   activeProfile.communityVotes.userVoted === 'BULL'
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+                    ? 'bg-[var(--accent-solid)] text-white'
+                    : 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30 hover:bg-[var(--accent)]/20'
                 }`}
                 title="Vote Bullish"
               >
@@ -971,10 +971,10 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
               </button>
               <button
                 onClick={() => handleVote('BEAR')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer tabular-nums ${
                   activeProfile.communityVotes.userVoted === 'BEAR'
-                    ? 'bg-rose-600 text-white shadow-xs'
-                    : 'bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100'
+                    ? 'bg-rose-700 text-white'
+                    : 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-[var(--status-neg)]/30 hover:bg-rose-500/20'
                 }`}
                 title="Vote Bearish"
               >
@@ -985,8 +985,8 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                 onClick={() => handleVote('NEUTRAL')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
                   activeProfile.communityVotes.userVoted === 'NEUTRAL'
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+                    ? 'bg-amber-700 text-white'
+                    : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border border-[var(--status-warn)]/30 hover:bg-amber-500/20'
                 }`}
                 title="Vote Neutral"
               >
@@ -997,8 +997,8 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
           </div>
 
           {/* 3-PILLAR ACCORDION / FILTER BUTTONS */}
-          <div className="flex items-center gap-1.5 pb-1">
-            <span className="text-[11px] font-mono text-slate-500 uppercase font-bold mr-1">Select Analysis View:</span>
+          <div className="flex items-center gap-1.5 pb-1 flex-wrap">
+            <span className="text-[11px] font-mono text-[var(--muted)] uppercase font-bold mr-1">Select Analysis View:</span>
             {[
               { id: 'ALL', label: 'All 3 Quantitative Pillars' },
               { id: 'PILLAR1', label: '1. COT & Positioning' },
@@ -1010,8 +1010,8 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                 onClick={() => setActivePath1Pillar(pTab.id as any)}
                 className={`px-2.5 py-1 text-xs font-mono rounded-lg transition cursor-pointer font-medium ${
                   activePath1Pillar === pTab.id
-                    ? 'bg-emerald-100 text-emerald-950 font-bold border border-emerald-300'
-                    : 'bg-[#faf8f4] text-slate-600 border border-[#e2dcd2] hover:text-slate-900'
+                    ? 'bg-[var(--accent-tint)] text-[var(--accent)] font-bold border border-[var(--accent)]/40'
+                    : 'bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
                 }`}
               >
                 {pTab.label}
@@ -1025,129 +1025,129 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
             {/* PILLAR 1: POSITIONING & QUANTITATIVE DATA                     */}
             {/* ------------------------------------------------------------- */}
             {(activePath1Pillar === 'ALL' || activePath1Pillar === 'PILLAR1') && (
-              <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-[#e2dcd2]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">
+                    <div className="p-1.5 rounded-lg bg-[var(--accent-tint)] text-[var(--accent)] border border-[var(--accent)]/30">
                       <BarChart3 className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
                         Pillar 1: Positioning & Quantitative Data
                       </h4>
-                      <p className="text-[10px] text-slate-600 font-mono">
+                      <p className="text-[10px] text-[var(--muted)] font-mono">
                         Commitment of Traders (COT) • Put/Call Ratio (P/C) • Retail Long/Short Ratios
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--accent-tint)] text-[var(--accent)] border border-[var(--accent)]/30">
                     FLOW DISCIPLINE
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {/* 1. COT REPORT */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Commitment of Traders (COT)</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-sky-100 text-sky-900 border border-sky-300 font-bold">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Commitment of Traders (COT)</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">
                         CFTC WEEKLY
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 text-xs font-mono pt-1">
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">Commercials (Hedgers):</span>
-                        <span className={`font-bold ${activeProfile.cotReport.commercialNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                    <div className="space-y-1.5 text-xs font-mono pt-1 tabular-nums">
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">Commercials (Hedgers):</span>
+                        <span className={`font-bold ${activeProfile.cotReport.commercialNet >= 0 ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'}`}>
                           {activeProfile.cotReport.commercialNet > 0 ? '+' : ''}{activeProfile.cotReport.commercialNet.toLocaleString()} net
                         </span>
                       </div>
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">Non-Commercial (Speculators):</span>
-                        <span className={`font-bold ${activeProfile.cotReport.nonCommercialSpeculatorsNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">Non-Commercial (Speculators):</span>
+                        <span className={`font-bold ${activeProfile.cotReport.nonCommercialSpeculatorsNet >= 0 ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'}`}>
                           {activeProfile.cotReport.nonCommercialSpeculatorsNet > 0 ? '+' : ''}{activeProfile.cotReport.nonCommercialSpeculatorsNet.toLocaleString()} net
                         </span>
                       </div>
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">52-Week Percentile:</span>
-                        <span className="font-bold text-slate-900">{activeProfile.cotReport.speculatorPercentile52w}%</span>
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">52-Week Percentile:</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.cotReport.speculatorPercentile52w}%</span>
                       </div>
                       <div className="flex justify-between items-center py-1">
-                        <span className="text-slate-600 text-[11px]">Weekly Speculator Delta:</span>
-                        <span className={`font-bold ${activeProfile.cotReport.weeklyDeltaSpeculators >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                        <span className="text-[var(--muted)] text-[11px]">Weekly Speculator Delta:</span>
+                        <span className={`font-bold ${activeProfile.cotReport.weeklyDeltaSpeculators >= 0 ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'}`}>
                           {activeProfile.cotReport.weeklyDeltaSpeculators > 0 ? '+' : ''}{activeProfile.cotReport.weeklyDeltaSpeculators.toLocaleString()} contracts
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       {activeProfile.cotReport.interpretation}
                     </p>
                   </div>
 
                   {/* 2. PUT / CALL RATIO */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Put/Call Options Ratio</span>
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Put/Call Options Ratio</span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold border ${
                         activeProfile.putCallRatio.totalRatio > 1.0
-                          ? 'bg-rose-100 text-rose-900 border-rose-300'
+                          ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border-[var(--status-neg)]/30'
                           : activeProfile.putCallRatio.totalRatio < 0.70
-                          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-                          : 'bg-amber-100 text-amber-900 border-amber-300'
+                          ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border-[var(--status-pos)]/30'
+                          : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border-[var(--status-warn)]/30'
                       }`}>
                         {activeProfile.putCallRatio.signal.replace(/_/g, ' ')}
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 text-xs font-mono pt-1">
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">Live Volume Ratio:</span>
-                        <span className="text-sm font-bold text-slate-900 font-mono">
+                    <div className="space-y-1.5 text-xs font-mono pt-1 tabular-nums">
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">Live Volume Ratio:</span>
+                        <span className="text-sm font-bold text-[var(--ink)] font-mono">
                           {activeProfile.putCallRatio.totalRatio.toFixed(2)}
                         </span>
                       </div>
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">Equity Only Ratio:</span>
-                        <span className="font-bold text-slate-900">{activeProfile.putCallRatio.equityRatio.toFixed(2)}</span>
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">Equity Only Ratio:</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.putCallRatio.equityRatio.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                        <span className="text-slate-600 text-[11px]">Index Options Ratio:</span>
-                        <span className="font-bold text-slate-900">{activeProfile.putCallRatio.indexRatio.toFixed(2)}</span>
+                      <div className="flex justify-between items-center py-1 border-b border-[var(--line)]">
+                        <span className="text-[var(--muted)] text-[11px]">Index Options Ratio:</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.putCallRatio.indexRatio.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between items-center py-1">
-                        <span className="text-slate-600 text-[11px]">10-Day Moving Average:</span>
-                        <span className="font-bold text-slate-700">{activeProfile.putCallRatio.tenDayMa.toFixed(2)}</span>
+                        <span className="text-[var(--muted)] text-[11px]">10-Day Moving Average:</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.putCallRatio.tenDayMa.toFixed(2)}</span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       {activeProfile.putCallRatio.interpretation}
                     </p>
                   </div>
 
                   {/* 3. LONG / SHORT RETAIL RATIO */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Long/Short Retail Ratio</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Long/Short Retail Ratio</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold">
                         CONTRARIAN LENS
                       </span>
                     </div>
 
                     {/* Progress Bar */}
                     <div className="pt-2 space-y-1.5">
-                      <div className="flex justify-between text-xs font-mono font-bold">
-                        <span className="text-emerald-700">Long: {activeProfile.retailPositioning.longPercent}%</span>
-                        <span className="text-rose-700">Short: {activeProfile.retailPositioning.shortPercent}%</span>
+                      <div className="flex justify-between text-xs font-mono font-bold tabular-nums">
+                        <span className="text-[var(--status-pos)]">Long: {activeProfile.retailPositioning.longPercent}%</span>
+                        <span className="text-[var(--status-neg)]">Short: {activeProfile.retailPositioning.shortPercent}%</span>
                       </div>
-                      <div className="h-2.5 w-full bg-rose-200 rounded-full overflow-hidden flex">
+                      <div className="h-2.5 w-full bg-[var(--paper)] rounded-full overflow-hidden flex">
                         <div
-                          className="bg-emerald-500 h-full transition-all duration-500"
+                          className="bg-[var(--status-pos)] h-full transition-all duration-300"
                           style={{ width: `${activeProfile.retailPositioning.longPercent}%` }}
                         />
                         <div
-                          className="bg-rose-500 h-full transition-all duration-500"
+                          className="bg-[var(--status-neg)] h-full transition-all duration-300"
                           style={{ width: `${activeProfile.retailPositioning.shortPercent}%` }}
                         />
                       </div>
@@ -1155,22 +1155,22 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
 
                     <div className="space-y-1 text-xs font-mono pt-1">
                       <div className="flex justify-between items-center py-0.5">
-                        <span className="text-slate-600 text-[11px]">Contrarian Bias:</span>
-                        <span className="font-bold text-purple-900">
+                        <span className="text-[var(--muted)] text-[11px]">Contrarian Bias:</span>
+                        <span className="font-bold text-purple-300">
                           {activeProfile.retailPositioning.contrarianSignal.replace(/_/g, ' ')}
                         </span>
                       </div>
                       <div className="flex justify-between items-center py-0.5">
-                        <span className="text-slate-600 text-[11px]">Crowded Severity:</span>
+                        <span className="text-[var(--muted)] text-[11px]">Crowded Severity:</span>
                         <span className={`font-bold ${
-                          activeProfile.retailPositioning.crowdedSeverity === 'HIGH' ? 'text-rose-700' : 'text-slate-800'
+                          activeProfile.retailPositioning.crowdedSeverity === 'HIGH' ? 'text-[var(--status-neg)]' : 'text-[var(--ink)]'
                         }`}>
                           {activeProfile.retailPositioning.crowdedSeverity}
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       {activeProfile.retailPositioning.interpretation}
                     </p>
                   </div>
@@ -1182,45 +1182,45 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
             {/* PILLAR 2: VOLATILITY & BREADTH INDICATORS                     */}
             {/* ------------------------------------------------------------- */}
             {(activePath1Pillar === 'ALL' || activePath1Pillar === 'PILLAR2') && (
-              <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-[#e2dcd2]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">
+                    <div className="p-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">
                       <Activity className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
                         Pillar 2: Volatility & Breadth Indicators
                       </h4>
-                      <p className="text-[10px] text-slate-600 font-mono">
+                      <p className="text-[10px] text-[var(--muted)] font-mono">
                         Volatility Index (VIX / MOVE / GVZ) • Bullish Percent Index (BPI) • 52-Week High/Low Index
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
                     REGIME DETECTION
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {/* 1. VOLATILITY INDEX */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Volatility Index</span>
-                      <span className="text-[10px] font-mono text-slate-600 font-bold">{activeProfile.volatility.indexName}</span>
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Volatility Index</span>
+                      <span className="text-[10px] font-mono text-[var(--muted)] font-bold">{activeProfile.volatility.indexName}</span>
                     </div>
 
-                    <div className="p-2.5 rounded-lg bg-[#fbf9f5] border border-[#e8e2d8] flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] flex items-center justify-between tabular-nums">
                       <div>
-                        <div className="text-[10px] font-mono text-slate-500 uppercase">Implied Vol Value</div>
-                        <div className="text-xl font-bold font-mono text-slate-900 mt-0.5">
+                        <div className="text-[10px] font-mono text-[var(--muted)] uppercase">Implied Vol Value</div>
+                        <div className="text-xl font-bold font-mono text-[var(--ink)] mt-0.5">
                           {activeProfile.volatility.currentVal.toFixed(2)}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-[10px] font-mono text-slate-500 uppercase">24h Change</div>
+                        <div className="text-[10px] font-mono text-[var(--muted)] uppercase">24h Change</div>
                         <div className={`text-xs font-mono font-bold ${
-                          activeProfile.volatility.change1d >= 0 ? 'text-rose-700' : 'text-emerald-700'
+                          activeProfile.volatility.change1d >= 0 ? 'text-[var(--status-neg)]' : 'text-[var(--status-pos)]'
                         }`}>
                           {activeProfile.volatility.change1d >= 0 ? '+' : ''}{activeProfile.volatility.change1d.toFixed(2)}
                         </div>
@@ -1228,91 +1228,91 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                     </div>
 
                     <div className="text-xs font-mono">
-                      <span className="text-slate-500 text-[11px]">Volatility Regime: </span>
-                      <span className="font-bold text-sky-950">
+                      <span className="text-[var(--muted)] text-[11px]">Volatility Regime: </span>
+                      <span className="font-bold text-sky-300">
                         {activeProfile.volatility.regime.replace(/_/g, ' ')}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       {activeProfile.volatility.interpretation}
                     </p>
                   </div>
 
                   {/* 2. BULLISH PERCENT INDEX */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Bullish Percent Index (BPI)</span>
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Bullish Percent Index (BPI)</span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold ${
                         activeProfile.bullishPercentIndex.overboughtOversold === 'OVERBOUGHT'
-                          ? 'bg-rose-100 text-rose-900 border border-rose-300'
+                          ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-[var(--status-neg)]/30'
                           : activeProfile.bullishPercentIndex.overboughtOversold === 'OVERSOLD'
-                          ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                          : 'bg-slate-100 text-slate-800 border border-slate-300'
+                          ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30'
+                          : 'bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--line)]'
                       }`}>
                         {activeProfile.bullishPercentIndex.overboughtOversold}
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded-lg bg-[#fbf9f5] border border-[#e8e2d8]">
-                      <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-mono text-slate-500 uppercase">Bullish Chart Patterns</span>
-                        <span className="text-lg font-bold font-mono text-slate-900">
+                    <div className="p-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
+                      <div className="flex justify-between items-center tabular-nums">
+                        <span className="text-[10px] font-mono text-[var(--muted)] uppercase">Bullish Chart Patterns</span>
+                        <span className="text-lg font-bold font-mono text-[var(--ink)]">
                           {activeProfile.bullishPercentIndex.bpiValue.toFixed(1)}%
                         </span>
                       </div>
-                      <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-1.5">
+                      <div className="w-full bg-[var(--surface-alt)] h-2 rounded-full overflow-hidden mt-1.5">
                         <div
-                          className={`h-full ${activeProfile.bullishPercentIndex.bpiValue > 60 ? 'bg-emerald-600' : 'bg-slate-500'}`}
+                          className={`h-full ${activeProfile.bullishPercentIndex.bpiValue > 60 ? 'bg-[var(--accent)]' : 'bg-[var(--muted)]'}`}
                           style={{ width: `${activeProfile.bullishPercentIndex.bpiValue}%` }}
                         />
                       </div>
                     </div>
 
                     <div className="text-xs font-mono">
-                      <span className="text-slate-500 text-[11px]">Technical Trajectory: </span>
-                      <span className="font-bold text-slate-900">
+                      <span className="text-[var(--muted)] text-[11px]">Technical Trajectory: </span>
+                      <span className="font-bold text-[var(--ink)]">
                         {activeProfile.bullishPercentIndex.technicalTrend.replace(/_/g, ' ')}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       Measures the percentage of constituents generating bullish Point & Figure buy signals across index components.
                     </p>
                   </div>
 
                   {/* 3. HIGH / LOW INDEX */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">52-Week High/Low Index</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">52-Week High/Low Index</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30 font-bold">
                         {activeProfile.highLowIndex.breadthHealth}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-1">
-                      <div className="p-2 rounded bg-emerald-50 border border-emerald-200 text-center">
-                        <div className="text-[10px] text-emerald-800">52W New Highs</div>
-                        <div className="text-base font-bold text-emerald-950 font-mono mt-0.5">
+                    <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-1 tabular-nums">
+                      <div className="p-2 rounded bg-[var(--status-pos-bg)] border border-[var(--status-pos)]/30 text-center">
+                        <div className="text-[10px] text-[var(--status-pos)]">52W New Highs</div>
+                        <div className="text-base font-bold text-[var(--ink)] font-mono mt-0.5">
                           {activeProfile.highLowIndex.highs52w}
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-rose-50 border border-rose-200 text-center">
-                        <div className="text-[10px] text-rose-800">52W New Lows</div>
-                        <div className="text-base font-bold text-rose-950 font-mono mt-0.5">
+                      <div className="p-2 rounded bg-[var(--status-neg-bg)] border border-[var(--status-neg)]/30 text-center">
+                        <div className="text-[10px] text-[var(--status-neg)]">52W New Lows</div>
+                        <div className="text-base font-bold text-[var(--ink)] font-mono mt-0.5">
                           {activeProfile.highLowIndex.lows52w}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex justify-between items-center text-xs font-mono pt-1">
-                      <span className="text-slate-600 text-[11px]">Net New Highs:</span>
-                      <span className="font-bold text-emerald-800">
+                    <div className="flex justify-between items-center text-xs font-mono pt-1 tabular-nums">
+                      <span className="text-[var(--muted)] text-[11px]">Net New Highs:</span>
+                      <span className="font-bold text-[var(--status-pos)]">
                         {activeProfile.highLowIndex.netNewHighs > 0 ? '+' : ''}{activeProfile.highLowIndex.netNewHighs}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       Positive net new highs confirm structural internal expansion, validating genuine momentum rather than hollow index concentration.
                     </p>
                   </div>
@@ -1324,128 +1324,128 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
             {/* PILLAR 3: SOCIAL & NARRATIVE SENTIMENT                        */}
             {/* ------------------------------------------------------------- */}
             {(activePath1Pillar === 'ALL' || activePath1Pillar === 'PILLAR3') && (
-              <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-[#e2dcd2]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-purple-100 text-purple-900 border border-purple-300">
+                    <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30">
                       <MessageSquareText className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
                         Pillar 3: Social & Narrative Sentiment
                       </h4>
-                      <p className="text-[10px] text-slate-600 font-mono">
+                      <p className="text-[10px] text-[var(--muted)] font-mono">
                         NLP & News Headline Scraping (VADER / TextBlob) • Participant Surveys (AAII / BofA / Sentix)
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">
                     AI LINGUISTICS
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {/* 1. NLP & NEWS SCRAPING */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2.5 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">Natural Language Processing (NLP)</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">Natural Language Processing (NLP)</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold">
                         VADER & TEXTBLOB
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-                      <div className="p-2 rounded bg-emerald-50 border border-emerald-200">
-                        <div className="text-[10px] text-emerald-800">Positive</div>
-                        <div className="font-bold text-emerald-950 text-sm mt-0.5">
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono tabular-nums">
+                      <div className="p-2 rounded bg-[var(--status-pos-bg)] border border-[var(--status-pos)]/30">
+                        <div className="text-[10px] text-[var(--status-pos)]">Positive</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.nlpNewsScraping.positiveHeadlinesPct}%
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-slate-50 border border-slate-200">
-                        <div className="text-[10px] text-slate-600">Neutral</div>
-                        <div className="font-bold text-slate-800 text-sm mt-0.5">
+                      <div className="p-2 rounded bg-[var(--surface-alt)] border border-[var(--line)]">
+                        <div className="text-[10px] text-[var(--muted)]">Neutral</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.nlpNewsScraping.neutralHeadlinesPct}%
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-rose-50 border border-rose-200">
-                        <div className="text-[10px] text-rose-800">Negative</div>
-                        <div className="font-bold text-rose-950 text-sm mt-0.5">
+                      <div className="p-2 rounded bg-[var(--status-neg-bg)] border border-[var(--status-neg)]/30">
+                        <div className="text-[10px] text-[var(--status-neg)]">Negative</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.nlpNewsScraping.negativeHeadlinesPct}%
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-1 text-xs font-mono pt-1">
+                    <div className="space-y-1 text-xs font-mono pt-1 tabular-nums">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-600 text-[11px]">VADER Compound Polarity:</span>
+                        <span className="text-[var(--muted)] text-[11px]">VADER Compound Polarity:</span>
                         <span className={`font-bold ${
-                          activeProfile.nlpNewsScraping.vaderCompoundScore > 0 ? 'text-emerald-700' : 'text-rose-700'
+                          activeProfile.nlpNewsScraping.vaderCompoundScore > 0 ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'
                         }`}>
                           {activeProfile.nlpNewsScraping.vaderCompoundScore > 0 ? '+' : ''}{activeProfile.nlpNewsScraping.vaderCompoundScore.toFixed(2)}
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-600 text-[11px]">Social Velocity Score (X/Reddit):</span>
-                        <span className="font-bold text-slate-900">{activeProfile.nlpNewsScraping.socialMediaVolumeScore}/100</span>
+                        <span className="text-[var(--muted)] text-[11px]">Social Velocity Score (X/Reddit):</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.nlpNewsScraping.socialMediaVolumeScore}/100</span>
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded bg-purple-50/70 border border-purple-200 text-xs">
-                      <span className="text-[10px] font-mono uppercase text-purple-900 font-bold block mb-0.5">
+                    <div className="p-2.5 rounded bg-purple-500/10 border border-purple-500/30 text-xs">
+                      <span className="text-[10px] font-mono uppercase text-purple-300 font-bold block mb-0.5">
                         Dominant Narrative Catalyst:
                       </span>
-                      <p className="text-[11px] text-purple-950 font-sans leading-relaxed">
+                      <p className="text-[11px] text-[var(--ink)]/90 font-sans leading-relaxed">
                         "{activeProfile.nlpNewsScraping.dominantNarrativeTopic}"
                       </p>
                     </div>
                   </div>
 
                   {/* 2. PARTICIPANT SURVEY SENTIMENT */}
-                  <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2.5 shadow-2xs">
+                  <div className="p-3.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 font-sans">{activeProfile.surveySentiment.surveyName}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">{activeProfile.surveySentiment.surveyName}</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30 font-bold">
                         PARTICIPANT POLL
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-                      <div className="p-2 rounded bg-emerald-50 border border-emerald-200">
-                        <div className="text-[10px] text-emerald-800">Bullish %</div>
-                        <div className="font-bold text-emerald-950 text-sm mt-0.5">
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono tabular-nums">
+                      <div className="p-2 rounded bg-[var(--status-pos-bg)] border border-[var(--status-pos)]/30">
+                        <div className="text-[10px] text-[var(--status-pos)]">Bullish %</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.surveySentiment.bullishPct.toFixed(1)}%
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-amber-50 border border-amber-200">
-                        <div className="text-[10px] text-amber-800">Neutral %</div>
-                        <div className="font-bold text-amber-950 text-sm mt-0.5">
+                      <div className="p-2 rounded bg-[var(--status-warn-bg)] border border-[var(--status-warn)]/30">
+                        <div className="text-[10px] text-[var(--status-warn)]">Neutral %</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.surveySentiment.neutralPct.toFixed(1)}%
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-rose-50 border border-rose-200">
-                        <div className="text-[10px] text-rose-800">Bearish %</div>
-                        <div className="font-bold text-rose-950 text-sm mt-0.5">
+                      <div className="p-2 rounded bg-[var(--status-neg-bg)] border border-[var(--status-neg)]/30">
+                        <div className="text-[10px] text-[var(--status-neg)]">Bearish %</div>
+                        <div className="font-bold text-[var(--ink)] text-sm mt-0.5">
                           {activeProfile.surveySentiment.bearishPct.toFixed(1)}%
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-1 text-xs font-mono pt-1">
+                    <div className="space-y-1 text-xs font-mono pt-1 tabular-nums">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-600 text-[11px]">Historical Long-Term Average:</span>
-                        <span className="font-bold text-slate-700">{activeProfile.surveySentiment.historicalAvgBull}% Bullish</span>
+                        <span className="text-[var(--muted)] text-[11px]">Historical Long-Term Average:</span>
+                        <span className="font-bold text-[var(--ink)]">{activeProfile.surveySentiment.historicalAvgBull}% Bullish</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-600 text-[11px]">Historical Spread Delta:</span>
+                        <span className="text-[var(--muted)] text-[11px]">Historical Spread Delta:</span>
                         <span className={`font-bold ${
-                          activeProfile.surveySentiment.historicalSpreadDelta > 0 ? 'text-emerald-700' : 'text-rose-700'
+                          activeProfile.surveySentiment.historicalSpreadDelta > 0 ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'
                         }`}>
                           {activeProfile.surveySentiment.historicalSpreadDelta > 0 ? '+' : ''}{activeProfile.surveySentiment.historicalSpreadDelta}%
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 pt-2 border-t border-[#e8e2d8] leading-relaxed font-sans">
+                    <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--line)] leading-relaxed font-sans">
                       {activeProfile.surveySentiment.interpretation}
                     </p>
                   </div>
@@ -1462,30 +1462,30 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
       {activeTab === 'COMMUNITY' && (
         <div className="p-4 sm:p-5 space-y-5">
           {/* Main Community Voting Barometer Card */}
-          <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-bold text-slate-900 font-sans">
+                  <h3 className="text-base font-bold text-[var(--ink)] font-sans">
                     Live Community Consensus: {activeProfile.symbol}
                   </h3>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 uppercase">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 uppercase tabular-nums">
                     {activeProfile.communityVotes.total.toLocaleString()} Verified Votes
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 font-sans mt-0.5">
+                <p className="text-xs text-[var(--muted)] font-sans mt-0.5">
                   Real-time sentiment votes submitted by proprietary desk traders, algorithmic funds, and independent participants.
                 </p>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={() => handleVote('BULL')}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer tabular-nums ${
                     activeProfile.communityVotes.userVoted === 'BULL'
-                      ? 'bg-emerald-600 text-white ring-2 ring-emerald-300 shadow-xs'
-                      : 'bg-emerald-50 text-emerald-950 border border-emerald-300 hover:bg-emerald-100'
+                      ? 'bg-[var(--accent-solid)] text-white ring-1 ring-[var(--accent)]'
+                      : 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30 hover:bg-[var(--accent)]/20'
                   }`}
                 >
                   <BullIcon className="w-4 h-4" />
@@ -1493,10 +1493,10 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                 </button>
                 <button
                   onClick={() => handleVote('BEAR')}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer tabular-nums ${
                     activeProfile.communityVotes.userVoted === 'BEAR'
-                      ? 'bg-rose-600 text-white ring-2 ring-rose-300 shadow-xs'
-                      : 'bg-rose-50 text-rose-950 border border-rose-300 hover:bg-rose-100'
+                      ? 'bg-rose-700 text-white ring-1 ring-rose-400'
+                      : 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-[var(--status-neg)]/30 hover:bg-rose-500/20'
                   }`}
                 >
                   <BearIcon className="w-4 h-4" />
@@ -1504,10 +1504,10 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                 </button>
                 <button
                   onClick={() => handleVote('NEUTRAL')}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1.5 cursor-pointer tabular-nums ${
                     activeProfile.communityVotes.userVoted === 'NEUTRAL'
-                      ? 'bg-amber-600 text-white ring-2 ring-amber-300 shadow-xs'
-                      : 'bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100'
+                      ? 'bg-amber-700 text-white ring-1 ring-amber-400'
+                      : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border border-[var(--status-warn)]/30 hover:bg-amber-500/20'
                   }`}
                 >
                   <Scale className="w-4 h-4" />
@@ -1518,26 +1518,26 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
 
             {/* Visual Multi-Segment Live Consensus Bar */}
             <div className="space-y-1.5 pt-2">
-              <div className="flex justify-between text-xs font-mono font-bold">
-                <span className="text-emerald-700">Bullish: {activeProfile.communityVotes.bullPct}%</span>
-                <span className="text-amber-700">Neutral: {activeProfile.communityVotes.neutralPct}%</span>
-                <span className="text-rose-700">Bearish: {activeProfile.communityVotes.bearPct}%</span>
+              <div className="flex justify-between text-xs font-mono font-bold tabular-nums">
+                <span className="text-[var(--status-pos)]">Bullish: {activeProfile.communityVotes.bullPct}%</span>
+                <span className="text-[var(--status-warn)]">Neutral: {activeProfile.communityVotes.neutralPct}%</span>
+                <span className="text-[var(--status-neg)]">Bearish: {activeProfile.communityVotes.bearPct}%</span>
               </div>
-              <div className="h-4 w-full bg-slate-200 rounded-full overflow-hidden flex shadow-inner">
+              <div className="h-4 w-full bg-[var(--surface-alt)] rounded-full overflow-hidden flex">
                 <div
-                  className="bg-emerald-500 h-full transition-all duration-500 flex items-center justify-center text-[9px] font-bold text-white font-mono"
+                  className="bg-[var(--status-pos)] h-full transition-all duration-300 flex items-center justify-center text-[9px] font-bold text-[#0B0E14] font-mono"
                   style={{ width: `${activeProfile.communityVotes.bullPct}%` }}
                 >
                   {activeProfile.communityVotes.bullPct > 15 ? `${activeProfile.communityVotes.bullPct}%` : ''}
                 </div>
                 <div
-                  className="bg-amber-400 h-full transition-all duration-500 flex items-center justify-center text-[9px] font-bold text-amber-950 font-mono"
+                  className="bg-[var(--status-warn)] h-full transition-all duration-300 flex items-center justify-center text-[9px] font-bold text-[#0B0E14] font-mono"
                   style={{ width: `${activeProfile.communityVotes.neutralPct}%` }}
                 >
                   {activeProfile.communityVotes.neutralPct > 15 ? `${activeProfile.communityVotes.neutralPct}%` : ''}
                 </div>
                 <div
-                  className="bg-rose-500 h-full transition-all duration-500 flex items-center justify-center text-[9px] font-bold text-white font-mono"
+                  className="bg-[var(--status-neg)] h-full transition-all duration-300 flex items-center justify-center text-[9px] font-bold text-[#0B0E14] font-mono"
                   style={{ width: `${activeProfile.communityVotes.bearPct}%` }}
                 >
                   {activeProfile.communityVotes.bearPct > 15 ? `${activeProfile.communityVotes.bearPct}%` : ''}
@@ -1547,38 +1547,38 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
 
             {/* DIVERGENCE ANALYSIS: Community vs Institutional COT */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-slate-500 uppercase">Community Stance</div>
-                <div className="text-base font-bold text-slate-900 font-mono mt-0.5">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-[var(--muted)] uppercase">Community Stance</div>
+                <div className="text-base font-bold text-[var(--ink)] font-mono mt-0.5">
                   {activeProfile.communityVotes.bullPct > 55 ? 'STRONG BULLISH' : activeProfile.communityVotes.bearPct > 55 ? 'STRONG BEARISH' : 'BALANCED'}
                 </div>
-                <p className="text-[10px] text-slate-600 mt-1 font-sans">
+                <p className="text-[10px] text-[var(--muted)] mt-1 font-sans">
                   {activeProfile.communityVotes.bullPct}% of active community traders expect upside continuation.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-slate-500 uppercase">Institutional COT Position</div>
-                <div className="text-base font-bold text-emerald-800 font-mono mt-0.5">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-[var(--muted)] uppercase">Institutional COT Position</div>
+                <div className="text-base font-bold text-[var(--accent)] font-mono mt-0.5 tabular-nums">
                   {activeProfile.cotReport.speculatorPercentile52w}%-ile Speculator Longs
                 </div>
-                <p className="text-[10px] text-slate-600 mt-1 font-sans">
+                <p className="text-[10px] text-[var(--muted)] mt-1 font-sans">
                   Commercials net {activeProfile.cotReport.commercialNet > 0 ? '+' : ''}{activeProfile.cotReport.commercialNet.toLocaleString()} contracts.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-slate-500 uppercase">Contrarian Divergence Risk</div>
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-[var(--muted)] uppercase">Contrarian Divergence Risk</div>
                 <div className={`text-base font-bold font-mono mt-0.5 ${
                   Math.abs(activeProfile.communityVotes.bullPct - activeProfile.retailPositioning.longPercent) > 20
-                    ? 'text-rose-700'
-                    : 'text-emerald-700'
+                    ? 'text-[var(--status-neg)]'
+                    : 'text-[var(--status-pos)]'
                 }`}>
                   {Math.abs(activeProfile.communityVotes.bullPct - activeProfile.retailPositioning.longPercent) > 20
                     ? 'HIGH CROWDING DIVERGENCE'
                     : 'ALIGNED INSTITUTIONAL FLOW'}
                 </div>
-                <p className="text-[10px] text-slate-600 mt-1 font-sans">
+                <p className="text-[10px] text-[var(--muted)] mt-1 font-sans">
                   Crowd consensus matches smart money accumulation without excessive leverage traps.
                 </p>
               </div>
@@ -1586,21 +1586,21 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
           </div>
 
           {/* REAL-TIME COMMUNITY SENTIMENT COMMENT STREAM */}
-          <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <MessageSquareText className="w-4 h-4 text-purple-700" />
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-sans">
+                <MessageSquareText className="w-4 h-4 text-purple-400" />
+                <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] font-sans">
                   Live Trader Intelligence Stream & Orderflow Discourse
                 </h4>
               </div>
-              <span className="text-[10px] font-mono text-slate-500">Auto-Refreshed Live</span>
+              <span className="text-[10px] font-mono text-[var(--muted)]">Auto-Refreshed Live</span>
             </div>
 
             {/* Comment Post Form */}
-            <form onSubmit={handlePostComment} className="p-3 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-900 font-sans">Share your live trade thesis on {activeProfile.symbol}:</span>
+            <form onSubmit={handlePostComment} className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-2.5">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <span className="text-xs font-bold text-[var(--ink)] font-sans">Share your live trade thesis on {activeProfile.symbol}:</span>
                 <div className="flex items-center gap-1">
                   {(['BULLISH', 'BEARISH', 'NEUTRAL'] as const).map((sent) => (
                     <button
@@ -1610,11 +1610,11 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                       className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition ${
                         userCommentSentiment === sent
                           ? sent === 'BULLISH'
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-[var(--accent-solid)] text-white'
                             : sent === 'BEARISH'
-                            ? 'bg-rose-600 text-white'
-                            : 'bg-amber-600 text-white'
-                          : 'bg-[#faf8f4] text-slate-600 border border-[#e2dcd2]'
+                            ? 'bg-rose-700 text-white'
+                            : 'bg-amber-700 text-white'
+                          : 'bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)]'
                       }`}
                     >
                       {sent}
@@ -1629,11 +1629,11 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                   placeholder="Share liquidity levels, option delta observations, or macro catalyst insights..."
                   value={userCommentText}
                   onChange={(e) => setUserCommentText(e.target.value)}
-                  className="flex-1 px-3 py-1.5 bg-[#faf8f4] border border-[#d8d0c4] rounded-lg text-xs font-sans text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                  className="flex-1 px-3 py-1.5 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-sans text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-mono font-bold rounded-lg flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-4 py-1.5 bg-[var(--accent-solid)] hover:bg-[var(--accent-hover)] text-white text-xs font-mono font-bold rounded-lg flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Post</span>
@@ -1644,27 +1644,27 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
             {/* Feed List */}
             <div className="space-y-2.5">
               {communityFeed.map((item) => (
-                <div key={item.id} className="p-3 rounded-xl bg-[#ffffff] border border-[#e8e2d8] space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900 font-sans">{item.author}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-300">
+                <div key={item.id} className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] space-y-1.5">
+                  <div className="flex items-center justify-between flex-wrap gap-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs font-bold text-[var(--ink)] font-sans">{item.author}</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--line)]">
                         {item.role}
                       </span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold ${
                         item.sentiment === 'BULLISH'
-                          ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                          ? 'bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30'
                           : item.sentiment === 'BEARISH'
-                          ? 'bg-rose-100 text-rose-900 border border-rose-300'
-                          : 'bg-amber-100 text-amber-900 border border-amber-300'
+                          ? 'bg-[var(--status-neg-bg)] text-[var(--status-neg)] border border-[var(--status-neg)]/30'
+                          : 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border border-[var(--status-warn)]/30'
                       }`}>
                         {item.sentiment}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400">{item.timestampStr}</span>
+                    <span className="text-[10px] font-mono text-[var(--muted)]">{item.timestampStr}</span>
                   </div>
 
-                  <p className="text-xs text-slate-700 leading-relaxed font-sans">
+                  <p className="text-xs text-[var(--muted)] leading-relaxed font-sans">
                     {item.content}
                   </p>
                 </div>
@@ -1679,109 +1679,109 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
       {/* ========================================================= */}
       {activeTab === 'PATH2' && (
         <div className="p-4 sm:p-5 space-y-5">
-          <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-sm sm:text-base font-sans">
-              <Megaphone className="w-5 h-5 text-purple-700" />
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 space-y-2">
+            <div className="flex items-center gap-2 text-[var(--ink)] font-bold text-sm sm:text-base font-sans">
+              <Megaphone className="w-5 h-5 text-purple-400" />
               <span>Path 2: Targeted Institutional Narrative Management</span>
             </div>
-            <p className="text-xs text-slate-700 font-sans leading-relaxed">
+            <p className="text-xs text-[var(--muted)] font-sans leading-relaxed">
               To actively engineer, build, or pivot market sentiment around a specific company, sovereign policy, commodity supply chain, or digital asset, institutional entities deploy targeted narrative frameworks across four core channels:
             </p>
           </div>
 
           {/* 4 CORE CHANNELS MATRIX TABLE */}
-          <div className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-2xs">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#f6f2ea] border-b border-[#e2dcd2] font-mono text-[11px] text-slate-700 uppercase">
+                  <tr className="bg-[var(--surface-alt)] border-b border-[var(--line)] font-mono text-[11px] text-[var(--muted)] uppercase">
                     <th className="p-3 font-bold">Channel</th>
                     <th className="p-3 font-bold">Core Strategy</th>
                     <th className="p-3 font-bold">Primary Mechanism & Institutional Implementation</th>
                     <th className="p-3 font-bold">Market Transmission Effect</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e8e2d8] text-slate-800">
+                <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
                   {/* Channel 1 */}
-                  <tr className="hover:bg-[#faf8f4] transition">
+                  <tr className="hover:bg-[var(--surface)] transition">
                     <td className="p-3.5 align-top">
-                      <div className="flex items-center gap-2 font-bold text-slate-900 font-sans">
-                        <div className="p-1.5 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">
+                      <div className="flex items-center gap-2 font-bold text-[var(--ink)] font-sans">
+                        <div className="p-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">
                           <Building className="w-3.5 h-3.5" />
                         </div>
                         <span>Corporate Communications</span>
                       </div>
                     </td>
-                    <td className="p-3.5 align-top font-mono font-bold text-sky-900">
+                    <td className="p-3.5 align-top font-mono font-bold text-sky-300">
                       Guidance & Transparency
                     </td>
-                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans">
+                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans text-[var(--ink)]/90">
                       Strategic earnings guidance, transparent forward-looking statements, quarterly 10-Q/8-K disclosures, and direct investor relations (IR) releases to anchor consensus forecasts before public market absorption.
                     </td>
-                    <td className="p-3.5 align-top font-mono text-[11px] text-slate-700">
+                    <td className="p-3.5 align-top font-mono text-[11px] text-[var(--muted)]">
                       Anchors sell-side analyst models and bounds downside volatility bands.
                     </td>
                   </tr>
 
                   {/* Channel 2 */}
-                  <tr className="hover:bg-[#faf8f4] transition">
+                  <tr className="hover:bg-[var(--surface)] transition">
                     <td className="p-3.5 align-top">
-                      <div className="flex items-center gap-2 font-bold text-slate-900 font-sans">
-                        <div className="p-1.5 rounded-lg bg-purple-100 text-purple-900 border border-purple-300">
+                      <div className="flex items-center gap-2 font-bold text-[var(--ink)] font-sans">
+                        <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30">
                           <Radio className="w-3.5 h-3.5" />
                         </div>
                         <span>Media & PR Operations</span>
                       </div>
                     </td>
-                    <td className="p-3.5 align-top font-mono font-bold text-purple-900">
+                    <td className="p-3.5 align-top font-mono font-bold text-purple-300">
                       Narrative Framing
                     </td>
-                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans">
+                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans text-[var(--ink)]/90">
                       Placing strategic op-eds, securing prime broadcast coverage on global financial networks (Bloomberg, CNBC, Reuters), and pitching key secular catalysts (e.g. AI adoption, green transition, supply-side moats) to institutional journalists.
                     </td>
-                    <td className="p-3.5 align-top font-mono text-[11px] text-slate-700">
+                    <td className="p-3.5 align-top font-mono text-[11px] text-[var(--muted)]">
                       Shapes broader public perception and accelerates algorithmic retail momentum.
                     </td>
                   </tr>
 
                   {/* Channel 3 */}
-                  <tr className="hover:bg-[#faf8f4] transition">
+                  <tr className="hover:bg-[var(--surface)] transition">
                     <td className="p-3.5 align-top">
-                      <div className="flex items-center gap-2 font-bold text-slate-900 font-sans">
-                        <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">
+                      <div className="flex items-center gap-2 font-bold text-[var(--ink)] font-sans">
+                        <div className="p-1.5 rounded-lg bg-[var(--status-pos-bg)] text-[var(--status-pos)] border border-[var(--status-pos)]/30">
                           <ShieldAlert className="w-3.5 h-3.5" />
                         </div>
                         <span>Institutional Buy-In</span>
                       </div>
                     </td>
-                    <td className="p-3.5 align-top font-mono font-bold text-emerald-900">
+                    <td className="p-3.5 align-top font-mono font-bold text-[var(--status-pos)]">
                       Credibility Signals
                     </td>
-                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans">
+                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans text-[var(--ink)]/90">
                       Securing high-profile backing and 13F whale filings from recognized venture capital firms, sovereign wealth funds, Tier-1 asset managers (BlackRock, Fidelity, Citadel), or key industry figures.
                     </td>
-                    <td className="p-3.5 align-top font-mono text-[11px] text-slate-700">
+                    <td className="p-3.5 align-top font-mono text-[11px] text-[var(--muted)]">
                       Validates long-term solvency, reduces credit default swap (CDS) spreads, and draws passive index inflows.
                     </td>
                   </tr>
 
                   {/* Channel 4 */}
-                  <tr className="hover:bg-[#faf8f4] transition">
+                  <tr className="hover:bg-[var(--surface)] transition">
                     <td className="p-3.5 align-top">
-                      <div className="flex items-center gap-2 font-bold text-slate-900 font-sans">
-                        <div className="p-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">
+                      <div className="flex items-center gap-2 font-bold text-[var(--ink)] font-sans">
+                        <div className="p-1.5 rounded-lg bg-[var(--status-warn-bg)] text-[var(--status-warn)] border border-[var(--status-warn)]/30">
                           <Users className="w-3.5 h-3.5" />
                         </div>
                         <span>Community Engagement</span>
                       </div>
                     </td>
-                    <td className="p-3.5 align-top font-mono font-bold text-amber-900">
+                    <td className="p-3.5 align-top font-mono font-bold text-[var(--status-warn)]">
                       Grassroots Sentiment
                     </td>
-                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans">
+                    <td className="p-3.5 align-top text-[11px] leading-relaxed font-sans text-[var(--ink)]/90">
                       Maintaining consistent, transparent, and direct interaction channels across specialized forums, podcasts, developer Discord/Telegram groups, and interactive X (Twitter) Spaces to foster active organic advocates.
                     </td>
-                    <td className="p-3.5 align-top font-mono text-[11px] text-slate-700">
+                    <td className="p-3.5 align-top font-mono text-[11px] text-[var(--muted)]">
                       Creates structural price floors during drawdowns and sustains decentralized volume velocity.
                     </td>
                   </tr>
@@ -1791,34 +1791,34 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
           </div>
 
           {/* NARRATIVE VELOCITY EXECUTION TIMELINE */}
-          <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-xl p-4 space-y-3">
-            <h4 className="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wider font-sans flex items-center gap-2">
-              <Zap className="w-4 h-4 text-amber-600" />
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-4 space-y-3">
+            <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] uppercase tracking-wider font-sans flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[var(--status-warn)]" />
               <span>4-Stage Institutional Sentiment Campaign Lifecycle</span>
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-purple-800 font-bold uppercase mb-1">Stage 1: Seed Narrative</div>
-                <p className="text-[11px] text-slate-700 font-sans leading-snug">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-purple-300 font-bold uppercase mb-1">Stage 1: Seed Narrative</div>
+                <p className="text-[11px] text-[var(--muted)] font-sans leading-snug">
                   Targeted research papers and private institutional briefings test appetite on new thematic drivers.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-sky-800 font-bold uppercase mb-1">Stage 2: Mainstream Amplification</div>
-                <p className="text-[11px] text-slate-700 font-sans leading-snug">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-sky-300 font-bold uppercase mb-1">Stage 2: Mainstream Amplification</div>
+                <p className="text-[11px] text-[var(--muted)] font-sans leading-snug">
                   Securing top-tier financial media headlines and sell-side price target upgrades to trigger algo alerts.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-emerald-800 font-bold uppercase mb-1">Stage 3: Credibility Consolidation</div>
-                <p className="text-[11px] text-slate-700 font-sans leading-snug">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-[var(--status-pos)] font-bold uppercase mb-1">Stage 3: Credibility Consolidation</div>
+                <p className="text-[11px] text-[var(--muted)] font-sans leading-snug">
                   Institutional 13F disclosures and strategic partnership announcements validate valuation rerating.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e8e2d8]">
-                <div className="text-[10px] font-mono text-amber-800 font-bold uppercase mb-1">Stage 4: Distribution & Governance</div>
-                <p className="text-[11px] text-slate-700 font-sans leading-snug">
+              <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                <div className="text-[10px] font-mono text-[var(--status-warn)] font-bold uppercase mb-1">Stage 4: Distribution & Governance</div>
+                <p className="text-[11px] text-[var(--muted)] font-sans leading-snug">
                   Grassroots communities and retail liquidity absorb supply as early smart money rebalances positioning.
                 </p>
               </div>
@@ -1841,41 +1841,41 @@ export const MarketSentimentSection: React.FC<MarketSentimentSectionProps> = ({
                   setActiveTab('PATH1');
                   onSelectAsset?.(profile.quoteSymbol);
                 }}
-                className="p-3.5 rounded-xl bg-[#faf8f4] hover:bg-[#f6f2ea] border border-[#e2dcd2] hover:border-slate-400 transition cursor-pointer space-y-2.5 shadow-2xs group"
+                className="p-3.5 rounded-lg bg-[var(--paper)] hover:bg-[var(--surface-alt)] border border-[var(--line)] hover:border-[var(--muted)] transition cursor-pointer space-y-2.5 group"
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-900 font-sans">
+                    <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] group-hover:text-[var(--accent)] font-sans">
                       {profile.symbol}
                     </h4>
-                    <span className="text-[10px] font-mono text-slate-500 uppercase">{profile.category}</span>
+                    <span className="text-[10px] font-mono text-[var(--muted)] uppercase">{profile.category}</span>
                   </div>
                   <div className="text-right">
                     <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${getMoodColor(profile.compositeMood)}`}>
                       {profile.compositeMood.replace(/_/g, ' ')}
                     </span>
-                    <div className="text-sm font-bold font-mono text-slate-900 mt-1">
+                    <div className="text-sm font-bold font-mono text-[var(--ink)] mt-1 tabular-nums">
                       {profile.compositeScore}/100
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono pt-1">
-                  <div className="p-1.5 rounded bg-[#ffffff] border border-[#e8e2d8]">
-                    <div className="text-slate-500 text-[9px]">Live Community</div>
-                    <div className="font-bold text-emerald-800">{profile.communityVotes.bullPct}% Bull</div>
+                <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono pt-1 tabular-nums">
+                  <div className="p-1.5 rounded bg-[var(--surface)] border border-[var(--line)]">
+                    <div className="text-[var(--muted)] text-[9px]">Live Community</div>
+                    <div className="font-bold text-[var(--status-pos)]">{profile.communityVotes.bullPct}% Bull</div>
                   </div>
-                  <div className="p-1.5 rounded bg-[#ffffff] border border-[#e8e2d8]">
-                    <div className="text-slate-500 text-[9px]">P/C Ratio</div>
-                    <div className="font-bold text-slate-800">{profile.putCallRatio.totalRatio.toFixed(2)}</div>
+                  <div className="p-1.5 rounded bg-[var(--surface)] border border-[var(--line)]">
+                    <div className="text-[var(--muted)] text-[9px]">P/C Ratio</div>
+                    <div className="font-bold text-[var(--ink)]">{profile.putCallRatio.totalRatio.toFixed(2)}</div>
                   </div>
-                  <div className="p-1.5 rounded bg-[#ffffff] border border-[#e8e2d8]">
-                    <div className="text-slate-500 text-[9px]">Retail Long</div>
-                    <div className="font-bold text-slate-800">{profile.retailPositioning.longPercent}%</div>
+                  <div className="p-1.5 rounded bg-[var(--surface)] border border-[var(--line)]">
+                    <div className="text-[var(--muted)] text-[9px]">Retail Long</div>
+                    <div className="font-bold text-[var(--ink)]">{profile.retailPositioning.longPercent}%</div>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-600 line-clamp-2 font-sans pt-1 leading-snug">
+                <p className="text-[11px] text-[var(--muted)] line-clamp-2 font-sans pt-1 leading-snug">
                   {profile.nlpNewsScraping.dominantNarrativeTopic}
                 </p>
               </div>

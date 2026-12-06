@@ -26,11 +26,11 @@ export function normalizeCalendarEvent(raw: any): NormalizedCalendarEvent {
   if (typeof dateUtcRaw === 'number') {
     dateUtcIso = new Date(dateUtcRaw).toISOString();
   } else if (typeof dateUtcRaw === 'string') {
-    if (dateUtcRaw.endsWith('Z') || dateUtcRaw.includes('+')) {
-      dateUtcIso = dateUtcRaw;
-    } else {
-      dateUtcIso = `${dateUtcRaw.replace(' ', 'T')}Z`;
-    }
+    const trimmed = dateUtcRaw.trim();
+    const hasExplicitTz = /(?:[zZ]|[+-]\d{2}:?\d{2})$/.test(trimmed);
+    const candidate = hasExplicitTz ? trimmed : `${trimmed.replace(' ', 'T')}Z`;
+    const parsedMs = Date.parse(candidate);
+    dateUtcIso = !Number.isNaN(parsedMs) ? new Date(parsedMs).toISOString() : new Date().toISOString();
   } else {
     dateUtcIso = new Date().toISOString();
   }

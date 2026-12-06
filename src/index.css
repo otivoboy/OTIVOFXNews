@@ -2,20 +2,27 @@
 
 @layer base {
   :root {
-    --bg-main: #f3ede2;
-    --bg-header: #ffffff;
-    --bg-strip: #faf7f2;
-    --bg-card: #ffffff;
-    --bg-card-subtle: #f8f5ee;
-    --border-main: #e2dcd2;
-    --border-accent: rgba(22, 163, 74, 0.3);
-    --accent-emerald: #16a34a;
-    --accent-rose: #dc2626;
-    --accent-amber: #d97706;
-    --accent-cyan: #0284c7;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    color-scheme: dark;
+    --paper: #0B0E14;
+    --surface: #11161F;
+    --surface-alt: #18202C;
+    --ink: #E6E9EF;
+    --muted: #94A0B2;
+    --line: #252E3D;
+    --accent: #34D399;
+    --accent-solid: #15803D;
+    --accent-hover: #166534;
+    --accent-tint: rgba(52, 211, 153, 0.12);
+    --status-pos: #34D399;
+    --status-pos-bg: rgba(52, 211, 153, 0.12);
+    --status-neg: #F87171;
+    --status-neg-bg: rgba(248, 113, 113, 0.12);
+    --status-warn: #FBBF24;
+    --status-warn-bg: rgba(251, 191, 36, 0.12);
+    --radius: 6px;
+    --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: 'Newsreader', 'Merriweather', Georgia, serif;
   }
 
   html, body, #root {
@@ -23,79 +30,58 @@
     min-height: 100vh;
     margin: 0;
     padding: 0;
-    background-color: #f3ede2;
-    color: #1e293b;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #f3ede2;
+    background-color: var(--paper);
   }
 
-  .font-mono-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  .font-mono-num,
+  .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* Custom Scrollbars in Editorial Light Theme */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3ede2;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6cebf;
+  background: #2E384A;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #bab1a0;
+  background: #3E4B63;
 }
 
-/* Glowing Neon Elements */
-.glow-emerald {
-  box-shadow: 0 0 10px rgba(22, 163, 74, 0.25);
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2E384A;
+  border-radius: 3px;
 }
 
-.glow-rose {
-  box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
-}
-
-.glow-amber {
-  box-shadow: 0 0 10px rgba(217, 119, 6, 0.25);
-}
-
-.btn-emerald-glow {
-  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.2);
-}
-
-/* Radar pulse animation for imminent events */
-@keyframes radarPulse {
-  0% {
-    transform: scale(0.96);
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
-  }
-  100% {
-    transform: scale(0.96);
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
-  }
-}
-
-.pulse-imminent {
-  animation: radarPulse 2s infinite;
-}
-
-/* ========================================================================= */
-/* OTIVO FOREX LOADER STYLES & SVG ANIMATIONS */
-/* ========================================================================= */
-
+/* Preloader SVG animations (used by Preloader.tsx) */
 .otivo-fx-dash {
   animation: otivoDashArray 2.5s ease-in-out infinite,
              otivoDashOffset 2.5s linear infinite;
@@ -113,90 +99,45 @@
 }
 
 @keyframes otivoSubtlePulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.05); opacity: 1; }
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
 }
 
 @keyframes otivoDashArray {
-  0% {
-    stroke-dasharray: 0 1 359 0;
-  }
-  50% {
-    stroke-dasharray: 0 180 180 0;
-  }
-  100% {
-    stroke-dasharray: 359 1 0 0;
-  }
+  0% { stroke-dasharray: 0 1 359 0; }
+  50% { stroke-dasharray: 0 180 180 0; }
+  100% { stroke-dasharray: 359 1 0 0; }
 }
 
 @keyframes otivoSpinDashArray {
-  0% {
-    stroke-dasharray: 270 90;
-  }
-  50% {
-    stroke-dasharray: 90 270;
-  }
-  100% {
-    stroke-dasharray: 270 90;
-  }
+  0% { stroke-dasharray: 270 90; }
+  50% { stroke-dasharray: 90 270; }
+  100% { stroke-dasharray: 270 90; }
 }
 
 @keyframes otivoDashOffset {
-  0% {
-    stroke-dashoffset: 360;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+  0% { stroke-dashoffset: 360; }
+  100% { stroke-dashoffset: 0; }
 }
 
 @keyframes otivoSpin {
-  0% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(180deg);
-  }
-  50% {
-    transform: rotate(360deg);
-  }
-  75% {
-    transform: rotate(540deg);
-  }
-  100% {
-    transform: rotate(720deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 170, 0.2);
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 170, 0.45);
-}
-
-@keyframes fadeInAnim {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fadeIn {
-  animation: fadeInAnim 0.25s ease-out forwards;
-}
-
-/* Macro Intelligence Editorial Typography */
+/* Editorial typography for synthesis narrative */
 .font-macro-editorial {
-  font-family: 'Newsreader', 'Merriweather', 'Georgia', Cambria, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-feature-settings: 'liga', 'kern';
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

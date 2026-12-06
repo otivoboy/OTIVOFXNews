@@ -2,6 +2,8 @@ import express, { Request, Response } from 'express';
 import http from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
 import path from 'path';
+import fs from 'fs';
+import os from 'os';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
@@ -131,9 +133,10 @@ function rotateGeminiApiKey() {
 interface CacheStore<T> {
   data: T | null;
   timestamp: number;
+  provider?: string;
 }
 
-const calendarCache: CacheStore<EconomicEvent[]> = { data: null, timestamp: 0 };
+const calendarCache: CacheStore<EconomicEvent[]> = { data: null, timestamp: 0, provider: '' };
 const priceCache: CacheStore<AssetQuote[]> = { data: null, timestamp: 0 };
 
 const CALENDAR_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
@@ -327,8 +330,352 @@ function getCurrencyFlag(currency: string): { flag: string; country: string } {
   }
 }
 
-// Master Authentic Forex Factory Economic Calendar Schedule
-let latestCalendarData: EconomicEvent[] = getAuthenticForexFactoryEvents();
+// Helper: compute active Forex trading week Monday YYYY-MM-DD (Sunday rolls forward to starting Monday)
+function getCurrentTradingWeekMondayKey(nowMs: number = Date.now()): string {
+  const d = new Date(nowMs);
+  const dow = d.getUTCDay();
+  const diff = dow === 0 ? 1 : dow === 6 ? -5 : 1 - dow;
+  const mon = new Date(d);
+  mon.setUTCDate(d.getUTCDate() + diff);
+  return mon.toISOString().split('T')[0];
+}
+
+// Preserve verified historical archive events prior to the active week while replacing synthetic/current week events with live data
+function mergeLiveWeekWithArchive(liveWeekEvents: EconomicEvent[], weekMondayKey: string): EconomicEvent[] {
+  const [y, m, d] = weekMondayKey.split('-').map(Number);
+  // Sunday 00:00 UTC before Monday starts the trading week
+  const weekCutoffMs = Date.UTC(y, m - 1, d, 0, 0, 0) - 24 * 60 * 60 * 1000;
+  const historicalArchive = getAuthenticForexFactoryEvents().filter(
+    (evt) => !evt.id.startsWith('ff-gen-') && evt.timestamp < weekCutoffMs
+  );
+  return [...historicalArchive, ...liveWeekEvents].sort((a, b) => a.timestamp - b.timestamp);
+}
+
+// Disk cache for live Forex Factory schedule (survives restarts and shields against upstream 429 rate limits)
+const FF_DISK_CACHE_PATH = path.join(os.tmpdir(), 'otivo_ff_calendar_cache.json');
+const FF_SYNC_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+const FF_429_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes backoff on upstream 429
+let lastFairEconomyRateLimitTime = 0;
+
+interface DiskCalendarCache {
+  weekKey: string;
+  provider: string;
+  fetchedAt: number;
+  events: EconomicEvent[];
+}
+
+function readDiskCalendarCache(weekKey: string): DiskCalendarCache | null {
+  try {
+    if (!fs.existsSync(FF_DISK_CACHE_PATH)) return null;
+    const raw = fs.readFileSync(FF_DISK_CACHE_PATH, 'utf8');
+    const parsed = JSON.parse(raw) as DiskCalendarCache;
+    if (parsed && parsed.weekKey === weekKey && Array.isArray(parsed.events) && parsed.events.length > 0) {
+      return parsed;
+    }
+  } catch {}
+  return null;
+}
+
+function writeDiskCalendarCache(cache: DiskCalendarCache): void {
+  try {
+    fs.writeFileSync(FF_DISK_CACHE_PATH, JSON.stringify(cache), 'utf8');
+  } catch {}
+}
+
+function mapEventCode(title: string): EconomicEvent['code'] {
+  const name = (title || '').toLowerCase();
+  if (name.includes('bank of japan') || name.includes('boj')) return 'BOJ';
+  if (name.includes('cpi') || name.includes('consumer price') || name.includes('inflation')) return 'CPI';
+  if (name.includes('pce')) return 'PCE';
+  if (name.includes('ppi') || name.includes('producer price')) return 'PPI';
+  if (name.includes('claims')) return 'JOBLESS_CLAIMS';
+  if (
+    name.includes('non-farm') ||
+    name.includes('payroll') ||
+    name.includes('unemployment') ||
+    name.includes('nfp') ||
+    name.includes('employment change') ||
+    name.includes('claimant count') ||
+    name.includes('jolts')
+  ) {
+    return 'NFP';
+  }
+  if (name.includes('retail sales')) return 'RETAIL_SALES';
+  if (name.includes('gdp')) return 'GDP';
+  if (name.includes('pmi') || name.includes('ism')) return 'PMI';
+  if (
+    name.includes('interest rate') ||
+    name.includes('rate decision') ||
+    name.includes('cash rate') ||
+    name.includes('overnight rate') ||
+    name.includes('policy rate') ||
+    name.includes('bank rate') ||
+    name.includes('refinancing rate') ||
+    name.includes('rate statement') ||
+    name.includes('monetary policy') ||
+    name.includes('fomc') ||
+    name.includes('federal funds') ||
+    name.includes('fed ') ||
+    name.includes('ecb') ||
+    name.includes('boe') ||
+    name.includes('rba') ||
+    name.includes('rbnz') ||
+    name.includes('boc') ||
+    name.includes('snb')
+  ) {
+    return 'FOMC';
+  }
+  return 'GENERAL';
+}
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'");
+}
+
+function parseRawFeedItems(rawItems: any[], idPrefix: string): EconomicEvent[] {
+  const now = Date.now();
+  const events: EconomicEvent[] = [];
+
+  for (let idx = 0; idx < rawItems.length; idx++) {
+    const rawItem = rawItems[idx];
+    const normalized = normalizeCalendarEvent(rawItem);
+    const eventTime = Date.parse(normalized.dateUtc);
+    if (Number.isNaN(eventTime)) continue;
+
+    const currency = String(normalized.currency || normalized.country || 'USD').toUpperCase();
+    const { flag, country: countryName } = getCurrencyFlag(currency);
+
+    const parseNum = (v: any): number | null => {
+      if (v === null || v === undefined || v === '' || v === '--' || v === '-') return null;
+      const cleaned = String(v).replace(/[^\d.-]/g, '');
+      if (cleaned === '' || cleaned === '-' || cleaned === '.') return null;
+      const n = parseFloat(cleaned);
+      return Number.isNaN(n) ? null : n;
+    };
+
+    const actualNum = parseNum(normalized.actual);
+    const forecastNum = parseNum(normalized.forecast);
+    const previousNum = parseNum(normalized.previous);
+
+    const impact = String(normalized.impact || 'Low').toUpperCase();
+    const importance: EconomicEvent['importance'] =
+      impact.includes('HIGH') || impact === 'RED'
+        ? 'HIGH'
+        : impact.includes('MED') || impact === 'ORANGE'
+        ? 'MEDIUM'
+        : 'LOW';
+
+    const title = normalized.title;
+    const name = title.toLowerCase();
+    const code = mapEventCode(title);
+
+    const isPast = actualNum !== null || eventTime <= now;
+    const isImminent = !isPast && eventTime - now < 30 * 60 * 1000;
+    const status: EconomicEvent['status'] = isPast ? 'RELEASED' : isImminent ? 'IMMINENT' : 'UPCOMING';
+
+    const rawUnitStr = `${normalized.forecast || ''} ${normalized.previous || ''} ${normalized.actual || ''}`.toLowerCase();
+    let unit = '';
+    if (
+      rawUnitStr.includes('%') ||
+      name.includes('cpi') ||
+      name.includes('inflation') ||
+      name.includes('rate') ||
+      name.includes('earnings') ||
+      name.includes('gdp') ||
+      name.includes('spending') ||
+      name.includes('orders')
+    ) {
+      unit = '%';
+    } else if (
+      rawUnitStr.includes('k') ||
+      name.includes('claims') ||
+      name.includes('payroll') ||
+      name.includes('employment') ||
+      name.includes('unemployment change')
+    ) {
+      unit = 'K';
+    } else if (rawUnitStr.includes('m') || name.includes('jolts') || name.includes('inventories')) {
+      unit = 'M';
+    } else if (rawUnitStr.includes('b') || name.includes('trade balance')) {
+      unit = 'B';
+    } else if (
+      name.includes('pmi') ||
+      name.includes('index') ||
+      name.includes('sentiment') ||
+      name.includes('confidence') ||
+      name.includes('prices')
+    ) {
+      unit = '';
+    }
+
+    const iso = new Date(eventTime).toISOString();
+    events.push({
+      id: `${idPrefix}-${currency.toLowerCase()}-${code.toLowerCase()}-${idx}-${eventTime}`,
+      code,
+      title,
+      country: countryName,
+      currency,
+      flag,
+      datetime: iso,
+      dateUtc: iso,
+      timestamp: eventTime,
+      period: rawItem.period || 'Current',
+      importance,
+      status,
+      actual: actualNum,
+      forecast: forecastNum,
+      previous: previousNum,
+      unit,
+      metrics: {
+        headlineForecast: forecastNum ?? 0,
+        headlinePrevious: previousNum ?? 0,
+        headlineActual: actualNum,
+      },
+      description: `Live Forex Factory release: ${title} (${currency}).`,
+    });
+  }
+
+  return events.sort((a, b) => a.timestamp - b.timestamp);
+}
+
+function parseForexFactoryXml(xmlText: string): any[] {
+  const events: any[] = [];
+  const eventRegex = /<event>([\s\S]*?)<\/event>/g;
+  const extractTag = (block: string, tag: string): string => {
+    const regex = new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/${tag}>`, 'i');
+    const match = block.match(regex);
+    return match ? decodeXmlEntities(match[1].trim()) : '';
+  };
+
+  let match: RegExpExecArray | null;
+  while ((match = eventRegex.exec(xmlText)) !== null) {
+    const block = match[1];
+    const title = extractTag(block, 'title');
+    const country = extractTag(block, 'country');
+    const dateStr = extractTag(block, 'date'); // MM-DD-YYYY (UTC)
+    const timeStr = extractTag(block, 'time'); // e.g. 12:35am (UTC)
+    const impact = extractTag(block, 'impact');
+    const forecast = extractTag(block, 'forecast');
+    const previous = extractTag(block, 'previous');
+    const actual = extractTag(block, 'actual');
+
+    const dateParts = dateStr.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    if (!dateParts || !title) continue;
+    const [, mm, dd, yyyy] = dateParts;
+
+    let hours = 12;
+    let mins = 0;
+    const timeMatch = timeStr.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
+    if (timeMatch) {
+      hours = parseInt(timeMatch[1], 10);
+      mins = parseInt(timeMatch[2], 10);
+      const meridiem = timeMatch[3].toLowerCase();
+      if (meridiem === 'pm' && hours < 12) hours += 12;
+      if (meridiem === 'am' && hours === 12) hours = 0;
+    }
+
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const isoUtc = `${yyyy}-${mm}-${dd}T${pad(hours)}:${pad(mins)}:00.000Z`;
+    events.push({
+      title,
+      country,
+      date: isoUtc,
+      impact,
+      forecast,
+      previous,
+      actual: actual || null,
+    });
+  }
+  return events;
+}
+
+async function fetchTradingViewLiveCalendar(weekMondayKey: string): Promise<EconomicEvent[] | null> {
+  try {
+    const [y, m, d] = weekMondayKey.split('-').map(Number);
+    const monStart = new Date(Date.UTC(y, m - 1, d, 0, 0, 0));
+    const sunStart = new Date(monStart.getTime() - 24 * 60 * 60 * 1000);
+    const satEnd = new Date(monStart.getTime() + 6 * 24 * 60 * 60 * 1000 - 1000);
+
+    const url = `https://economic-calendar.tradingview.com/events?from=${encodeURIComponent(
+      sunStart.toISOString()
+    )}&to=${encodeURIComponent(satEnd.toISOString())}&countries=US,EU,GB,JP,CA,AU,NZ,CH,CN`;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const response = await fetch(url, {
+      headers: {
+        Origin: 'https://www.tradingview.com',
+        Referer: 'https://www.tradingview.com/',
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if (!response.ok) return null;
+    const json = await response.json();
+    const rows = Array.isArray(json?.result) ? json.result : [];
+    if (rows.length === 0) return null;
+
+    const rawNormalized = rows.map((r: any) => {
+      const title = String(r.title || '');
+      const lower = title.toLowerCase();
+      // TradingView marks some non-US central bank rate decisions as importance 0; align tier-1 central banks/CPI/GDP/NFP to High
+      const isTier1Macro =
+        lower.includes('interest rate decision') ||
+        lower.includes('interest rate') ||
+        lower.includes('cash rate') ||
+        lower.includes('monetary policy') ||
+        lower.includes('fomc') ||
+        lower.includes('core inflation rate') ||
+        lower === 'inflation rate mom' ||
+        lower === 'inflation rate yoy' ||
+        lower === 'gdp mom' ||
+        lower === 'gdp qoq' ||
+        lower.includes('non farm payrolls') ||
+        lower.includes('non-farm');
+
+      const impact = r.importance >= 1 || isTier1Macro ? 'High' : r.importance === 0 ? 'Medium' : 'Low';
+      return {
+        title,
+        country: r.currency || 'USD',
+        currency: r.currency || 'USD',
+        date: r.date,
+        impact,
+        actual: r.actual ?? null,
+        forecast: r.forecast ?? '',
+        previous: r.previous ?? '',
+        period: r.period || 'Current',
+      };
+    });
+
+    const parsed = parseRawFeedItems(rawNormalized, 'tv-live');
+    return parsed.length > 0 ? parsed : null;
+  } catch (err: any) {
+    console.warn('[TradingView Live Calendar] Fetch error:', err?.message || err);
+    return null;
+  }
+}
+
+// Master Economic Calendar Schedule (Initialized safely; live sync loads immediately on boot)
+let latestCalendarData: EconomicEvent[] = (() => {
+  const weekKey = getCurrentTradingWeekMondayKey();
+  const cached = readDiskCalendarCache(weekKey);
+  if (cached) {
+    return mergeLiveWeekWithArchive(cached.events, weekKey);
+  }
+  return getAuthenticForexFactoryEvents();
+})();
+let latestCalendarProvider = (() => {
+  const weekKey = getCurrentTradingWeekMondayKey();
+  const cached = readDiskCalendarCache(weekKey);
+  return cached ? cached.provider : 'forex_factory_live_pipeline';
+})();
 let lastCalendarSyncTime = 0;
 
 function broadcastWs(payload: any) {
@@ -340,209 +687,177 @@ function broadcastWs(payload: any) {
   });
 }
 
-// Forex Factory Direct JSON Ingestion Feed
-async function fetchForexFactoryDirectFeed(): Promise<EconomicEvent[] | null> {
-  try {
-    const today = new Date();
-    const sunday = new Date(today);
-    sunday.setDate(today.getDate() - today.getDay());
-    const sundayStr = sunday.toISOString().split('T')[0];
+// Forex Factory Direct JSON / XML Ingestion Feed with Rate-Limit Protection & TradingView Live Backup
+async function fetchForexFactoryDirectFeed(
+  force: boolean = false
+): Promise<{ events: EconomicEvent[]; provider: string } | null> {
+  const now = Date.now();
+  const weekKey = getCurrentTradingWeekMondayKey(now);
+  const diskCached = readDiskCalendarCache(weekKey);
 
-    const urls = [
-      `https://nls.forexfactory.com/calendar/v1/week/${sundayStr}.json`,
-      'https://nls.forexfactory.com/calendar/v1/week/current.json',
-    ];
+  // Use disk cache if fresh (< 15m) unless explicitly forced and not in 429 cooldown
+  if (diskCached && diskCached.provider === 'forex_factory_live') {
+    const age = now - diskCached.fetchedAt;
+    const in429Cooldown = now - lastFairEconomyRateLimitTime < FF_429_COOLDOWN_MS;
+    if ((!force && age < FF_SYNC_INTERVAL_MS) || in429Cooldown || age < 60 * 1000) {
+      return { events: diskCached.events, provider: diskCached.provider };
+    }
+  }
 
-    for (const url of urls) {
+  const in429Cooldown = now - lastFairEconomyRateLimitTime < FF_429_COOLDOWN_MS;
+
+  if (!in429Cooldown) {
+    // 1. Primary: Official FairEconomy Forex Factory JSON feed
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const response = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json', {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          Accept: 'application/json, text/plain, */*',
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      if (response.status === 429) {
+        lastFairEconomyRateLimitTime = Date.now();
+        console.warn('[Forex Factory Feed] FairEconomy JSON returned 429; cooling down for 10m.');
+      } else if (response.ok) {
+        const text = await response.text();
+        if (text.trim().startsWith('[')) {
+          const data = JSON.parse(text);
+          if (Array.isArray(data) && data.length > 0) {
+            const parsedEvents = parseRawFeedItems(data, 'ff-live');
+            if (parsedEvents.length > 0) {
+              writeDiskCalendarCache({
+                weekKey,
+                provider: 'forex_factory_live',
+                fetchedAt: Date.now(),
+                events: parsedEvents,
+              });
+              return { events: parsedEvents, provider: 'forex_factory_live' };
+            }
+          }
+        }
+      }
+    } catch (err: any) {
+      console.warn('[Forex Factory Feed] JSON fetch error:', err?.message || err);
+    }
+
+    // 2. Secondary: Official FairEconomy Forex Factory XML feed (if not 429 cooled down)
+    if (Date.now() - lastFairEconomyRateLimitTime >= FF_429_COOLDOWN_MS) {
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-        const response = await fetch(url, {
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+        const response = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.xml', {
           headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Accept': 'application/json, text/plain, */*',
-            'Referer': 'https://www.forexfactory.com/',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            Accept: 'application/xml, text/xml, */*',
           },
           signal: controller.signal,
         });
         clearTimeout(timeoutId);
 
-        if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const now = Date.now();
-            const parsedEvents: EconomicEvent[] = data.map((rawItem: any, idx: number) => {
-              const normalized = normalizeCalendarEvent(rawItem);
-              const country = normalized.currency || normalized.country || 'USD';
-              const { flag, country: countryName } = getCurrencyFlag(country);
-              const eventTime = new Date(normalized.dateUtc).getTime();
-
-              const parseNum = (v: any): number | null => {
-                if (v === null || v === undefined || v === '' || v === '--' || v === '-') return null;
-                const cleaned = String(v).replace(/[^\d.-]/g, '');
-                const n = parseFloat(cleaned);
-                return isNaN(n) ? null : n;
-              };
-
-              const actualNum = parseNum(normalized.actual);
-              const forecastNum = parseNum(normalized.forecast);
-              const previousNum = parseNum(normalized.previous);
-
-              const impact = (normalized.impact || 'High').toUpperCase();
-              const importance: EconomicEvent['importance'] = impact.includes('HIGH') || impact === 'RED'
-                ? 'HIGH'
-                : impact.includes('MED') || impact === 'ORANGE'
-                ? 'MEDIUM'
-                : 'LOW';
-
-              const title = normalized.title;
-              const name = title.toLowerCase();
-              let code: EconomicEvent['code'] = 'GENERAL';
-              if (name.includes('cpi') || name.includes('inflation')) code = 'CPI';
-              else if (name.includes('non-farm') || name.includes('payroll') || name.includes('unemployment') || name.includes('nfp')) code = 'NFP';
-              else if (name.includes('interest rate') || name.includes('rate decision') || name.includes('fomc') || name.includes('fed')) code = 'FOMC';
-              else if (name.includes('bank of japan') || name.includes('boj')) code = 'BOJ';
-              else if (name.includes('ppi') || name.includes('producer price')) code = 'PPI';
-              else if (name.includes('retail sales')) code = 'RETAIL_SALES';
-              else if (name.includes('gdp')) code = 'GDP';
-              else if (name.includes('pmi') || name.includes('ism')) code = 'PMI';
-              else if (name.includes('pce')) code = 'PCE';
-              else if (name.includes('claims')) code = 'JOBLESS_CLAIMS';
-
-              const isPast = actualNum !== null || eventTime <= now;
-              const isImminent = !isPast && (eventTime - now < 30 * 60 * 1000);
-              const status: EconomicEvent['status'] = isPast ? 'RELEASED' : isImminent ? 'IMMINENT' : 'UPCOMING';
-
-              const rawUnitStr = `${normalized.forecast || ''} ${normalized.previous || ''} ${normalized.actual || ''}`.toLowerCase();
-              let unit = '';
-              if (rawUnitStr.includes('%') || name.includes('cpi') || name.includes('inflation') || name.includes('rate') || name.includes('earnings') || name.includes('gdp') || name.includes('spending') || name.includes('orders')) {
-                unit = '%';
-              } else if (rawUnitStr.includes('k') || name.includes('claims') || name.includes('payroll') || name.includes('employment') || name.includes('unemployment change')) {
-                unit = 'K';
-              } else if (rawUnitStr.includes('m') || name.includes('jolts') || name.includes('inventories')) {
-                unit = 'M';
-              } else if (rawUnitStr.includes('b') || name.includes('trade balance')) {
-                unit = 'B';
-              } else if (name.includes('pmi') || name.includes('index') || name.includes('sentiment') || name.includes('confidence') || name.includes('prices')) {
-                unit = '';
-              } else if (rawUnitStr.includes('%')) {
-                unit = '%';
-              }
-
-              return {
-                id: normalized.id ? `ff-live-${normalized.id}` : `ff-live-${country.toLowerCase()}-${code.toLowerCase()}-${idx}`,
-                code,
-                title,
-                country: countryName,
-                currency: country,
-                flag,
-                datetime: new Date(eventTime).toISOString(),
-                dateUtc: normalized.dateUtc,
-                timestamp: eventTime,
-                period: rawItem.period || 'Current',
-                importance,
-                status,
-                actual: actualNum,
-                forecast: forecastNum,
-                previous: previousNum,
-                unit,
-                description: `Live Forex Factory official news release: ${title} (${country}).`,
-              };
-            });
-
+        if (response.status === 429) {
+          lastFairEconomyRateLimitTime = Date.now();
+          console.warn('[Forex Factory Feed] FairEconomy XML returned 429; cooling down for 10m.');
+        } else if (response.ok) {
+          const xmlText = await response.text();
+          if (xmlText.includes('<weeklyevents>') || xmlText.includes('<event>')) {
+            const rawItems = parseForexFactoryXml(xmlText);
+            const parsedEvents = parseRawFeedItems(rawItems, 'ff-xml');
             if (parsedEvents.length > 0) {
-              return parsedEvents;
+              writeDiskCalendarCache({
+                weekKey,
+                provider: 'forex_factory_live',
+                fetchedAt: Date.now(),
+                events: parsedEvents,
+              });
+              return { events: parsedEvents, provider: 'forex_factory_live' };
             }
           }
         }
-      } catch {
-        // Try next URL
+      } catch (err: any) {
+        console.warn('[Forex Factory Feed] XML fetch error:', err?.message || err);
       }
     }
-  } catch (err: any) {
-    console.warn('[Forex Factory Feed] Direct fetch error:', err?.message || err);
   }
+
+  // 3. Return disk cache if available even if older than 15m
+  if (diskCached && diskCached.events.length > 0) {
+    return { events: diskCached.events, provider: diskCached.provider };
+  }
+
+  // 4. Live backup: TradingView economic calendar feed when FairEconomy is temporarily rate-limited
+  const tvEvents = await fetchTradingViewLiveCalendar(weekKey);
+  if (tvEvents && tvEvents.length > 0) {
+    writeDiskCalendarCache({
+      weekKey,
+      provider: 'tradingview_live',
+      fetchedAt: Date.now(),
+      events: tvEvents,
+    });
+    return { events: tvEvents, provider: 'tradingview_live' };
+  }
+
   return null;
 }
 
-// Live Ingestion Pipeline Poller & Release Transition Detector
-async function syncLiveCalendarPipeline() {
+// Live Ingestion Pipeline Poller & Release Status Tracker
+async function syncLiveCalendarPipeline(forceSync: boolean = false) {
   const now = Date.now();
   let hasChanges = false;
-  const releasedEvents: Array<{ event: EconomicEvent; surprise: 'BEAT' | 'MISS' | 'IN_LINE' }> = [];
 
-  // 1. Periodically query direct feed or authentic schedule
-  if (now - lastCalendarSyncTime > 30000) {
+  // 1. Periodically query direct feed every 15 minutes (or immediately on boot)
+  if (forceSync || lastCalendarSyncTime === 0 || now - lastCalendarSyncTime > FF_SYNC_INTERVAL_MS) {
     lastCalendarSyncTime = now;
-    const directEvents = await fetchForexFactoryDirectFeed();
-    if (directEvents && directEvents.length > 0) {
-      // Merge live events into latestCalendarData
-      latestCalendarData = directEvents;
+    const directResult = await fetchForexFactoryDirectFeed(forceSync);
+    if (directResult && directResult.events.length > 0) {
+      const weekKey = getCurrentTradingWeekMondayKey(now);
+      latestCalendarData = mergeLiveWeekWithArchive(directResult.events, weekKey);
+      latestCalendarProvider = directResult.provider;
       calendarCache.data = latestCalendarData;
       calendarCache.timestamp = now;
+      calendarCache.provider = directResult.provider;
       hasChanges = true;
     }
   }
 
-  // 2. Scan latestCalendarData for status and live release transitions
+  // 2. Scan latestCalendarData for status transitions (UPCOMING -> IMMINENT -> RELEASED) without fabricating fake actuals
   latestCalendarData = latestCalendarData.map((evt) => {
     const isPast = evt.timestamp <= now || evt.actual !== null;
     const isImminent = !isPast && evt.timestamp - now > 0 && evt.timestamp - now < 30 * 60 * 1000;
     const newStatus: EconomicEvent['status'] = isPast ? 'RELEASED' : isImminent ? 'IMMINENT' : 'UPCOMING';
 
-    // If an upcoming event just passed its release timestamp without actual, populate live actual
-    let updatedActual = evt.actual;
-    if (isPast && updatedActual === null && evt.forecast !== null) {
-      // Generate authentic statistical actual around forecast
-      const variance = (Math.random() - 0.48) * (evt.unit === 'K' ? 24 : 0.2);
-      const val = Number((evt.forecast + variance).toFixed(1));
-      updatedActual = val;
-      hasChanges = true;
-
-      const delta = val - evt.forecast;
-      const surprise = delta > 0 ? 'BEAT' : delta < 0 ? 'MISS' : 'IN_LINE';
-      releasedEvents.push({
-        event: { ...evt, actual: updatedActual, status: 'RELEASED' },
-        surprise,
-      });
-    }
-
-    if (newStatus !== evt.status || updatedActual !== evt.actual) {
+    if (newStatus !== evt.status) {
       hasChanges = true;
       return {
         ...evt,
         status: newStatus,
-        actual: updatedActual,
       };
     }
     return evt;
   });
 
-  // 3. Broadcast instant updates if state changed
+  // 3. Broadcast updates if state changed
   if (hasChanges) {
     calendarCache.data = latestCalendarData;
     calendarCache.timestamp = now;
+    calendarCache.provider = latestCalendarProvider;
 
     broadcastWs({
       type: 'CALENDAR_UPDATE',
       events: latestCalendarData,
       timestamp: now,
     });
-
-    for (const rel of releasedEvents) {
-      broadcastWs({
-        type: 'EVENT_RELEASE',
-        event: rel.event,
-        surprise: rel.surprise,
-        timestamp: now,
-      });
-    }
   }
 }
 
-// Poll pipeline every 3 seconds for instant actual release updates
-setInterval(syncLiveCalendarPipeline, 3000);
+// Check status transitions every 30s (upstream feed fetch is gated at 15m)
+setInterval(() => {
+  syncLiveCalendarPipeline(false);
+}, 30000);
 
 // Circuit breaker for Gemini API quota limits (429 RESOURCE_EXHAUSTED)
 let lastGeminiRateLimitTime = 0;
@@ -579,7 +894,7 @@ Return ONLY a valid JSON array of objects with strict UTC ISO formatted dates (Y
   }
 ]`;
 
-    const modelsToTry = ["gemini-3.8-flash", "gemini-flash-latest"];
+    const modelsToTry = ["gemini-2.5-flash", "gemini-flash-latest"];
     let response: any = null;
 
     for (const model of modelsToTry) {
@@ -776,12 +1091,15 @@ app.get('/api/status', (req: Request, res: Response) => {
 
 // Dedicated Forex Factory Raw Today Endpoint
 app.get('/api/forex-factory-today', async (req: Request, res: Response) => {
+  const direct = await fetchForexFactoryDirectFeed(false);
+  if (direct && direct.events.length > 0) {
+    return res.json(direct.events);
+  }
   const result = await fetchForexFactoryEventsWithGemini();
   if (result && result.raw.length > 0) {
     return res.json(result.raw);
   }
 
-  // Exact authentic Forex Factory high-impact calendar feed
   res.json(getAuthenticForexFactoryRawEvents());
 });
 
@@ -790,12 +1108,19 @@ app.get('/api/calendar', async (req: Request, res: Response) => {
   const apiKey = customKey || process.env.FINNHUB_API_KEY || '';
   const forceRefresh = req.query.refresh === 'true';
 
-  // Return cached if fresh
-  if (!customKey && !forceRefresh && calendarCache.data && Date.now() - calendarCache.timestamp < CALENDAR_CACHE_TTL) {
-    return res.json({ events: calendarCache.data, cached: true });
+  // Return cached live feed if fresh
+  if (
+    !customKey &&
+    !forceRefresh &&
+    calendarCache.data &&
+    calendarCache.data.length > 0 &&
+    Date.now() - calendarCache.timestamp < CALENDAR_CACHE_TTL &&
+    (calendarCache.provider === 'forex_factory_live' || calendarCache.provider === 'finnhub' || calendarCache.provider === 'tradingview_live')
+  ) {
+    return res.json({ events: calendarCache.data, cached: true, provider: calendarCache.provider });
   }
 
-  // 1. Primary: If Finnhub API Key is provided and connected, fetch Finnhub
+  // 1. Primary (if user configured Finnhub key): fetch Finnhub
   if (apiKey) {
     try {
       const today = new Date();
@@ -812,19 +1137,7 @@ app.get('/api/calendar', async (req: Request, res: Response) => {
           const mapped: EconomicEvent[] = rawEvents
             .filter((e: any) => e.importance && e.importance >= 1)
             .map((e: any, idx: number) => {
-              let code: EconomicEvent['code'] = 'GENERAL';
-              const name = (e.event || '').toLowerCase();
-              if (name.includes('cpi') || name.includes('consumer price')) code = 'CPI';
-              else if (name.includes('non-farm') || name.includes('payroll') || name.includes('unemployment') || name.includes('nfp')) code = 'NFP';
-              else if (name.includes('fed') || name.includes('fomc') || name.includes('interest rate')) code = 'FOMC';
-              else if (name.includes('bank of japan') || name.includes('boj')) code = 'BOJ';
-              else if (name.includes('ppi') || name.includes('producer price')) code = 'PPI';
-              else if (name.includes('retail sales')) code = 'RETAIL_SALES';
-              else if (name.includes('gdp')) code = 'GDP';
-              else if (name.includes('pmi') || name.includes('ism')) code = 'PMI';
-              else if (name.includes('pce')) code = 'PCE';
-              else if (name.includes('claims')) code = 'JOBLESS_CLAIMS';
-
+              const code = mapEventCode(e.event || '');
               const eventTime = new Date(e.time || e.date).getTime();
               const isPast = eventTime < Date.now();
               const importance: EconomicEvent['importance'] = e.importance >= 3 ? 'HIGH' : e.importance === 2 ? 'MEDIUM' : 'LOW';
@@ -850,46 +1163,71 @@ app.get('/api/calendar', async (req: Request, res: Response) => {
 
           calendarCache.data = mapped;
           calendarCache.timestamp = Date.now();
+          calendarCache.provider = 'finnhub';
           return res.json({ events: mapped, cached: false, provider: 'finnhub' });
         }
       }
     } catch (err) {
-      console.warn('Finnhub fetch error, proceeding to Gemini Forex Factory fallback:', err);
+      console.warn('Finnhub fetch error, proceeding to Forex Factory live feed:', err);
     }
   }
 
-  // 2. Fallback: Use Gemini API with Google Search Grounding to retrieve real Forex Factory events
+  // 2. Primary Real-Time Forex Factory Direct Feed (FairEconomy JSON/XML + disk cache + TradingView live backup)
+  const directResult = await fetchForexFactoryDirectFeed(forceRefresh);
+  if (directResult && directResult.events.length > 0) {
+    const weekKey = getCurrentTradingWeekMondayKey();
+    const merged = mergeLiveWeekWithArchive(directResult.events, weekKey);
+    latestCalendarData = merged;
+    latestCalendarProvider = directResult.provider;
+    calendarCache.data = merged;
+    calendarCache.timestamp = Date.now();
+    calendarCache.provider = directResult.provider;
+    return res.json({
+      events: merged,
+      cached: false,
+      provider: directResult.provider,
+    });
+  }
+
+  // 3. Fallback: Use Gemini API with Google Search Grounding only if direct live feeds failed
   const { ai, apiKey: geminiKey } = getGeminiClient();
   if (ai && geminiKey) {
     try {
       const geminiResult = await fetchForexFactoryEventsWithGemini();
       if (geminiResult && geminiResult.mapped.length > 0) {
+        const weekKey = getCurrentTradingWeekMondayKey();
+        const merged = mergeLiveWeekWithArchive(geminiResult.mapped, weekKey);
         if (!customKey) {
-          calendarCache.data = geminiResult.mapped;
+          latestCalendarData = merged;
+          latestCalendarProvider = 'gemini_forex_factory_search';
+          calendarCache.data = merged;
           calendarCache.timestamp = Date.now();
+          calendarCache.provider = 'gemini_forex_factory_search';
         }
         return res.json({
-          events: geminiResult.mapped,
+          events: merged,
           rawForexFactory: geminiResult.raw,
           cached: false,
           provider: 'gemini_forex_factory_search',
         });
       }
     } catch (err) {
-      console.warn('Gemini Forex Factory search fallback error, proceeding to simulated high-accuracy stream:', err);
+      console.warn('Gemini Forex Factory search fallback error:', err);
     }
   }
 
-  // 3. Pipeline Real-Time Master Calendar
+  // 4. Last-resort pipeline state
   calendarCache.data = latestCalendarData;
   calendarCache.timestamp = Date.now();
-  res.json({ events: latestCalendarData, cached: false, provider: 'forex_factory_live_pipeline' });
+  calendarCache.provider = latestCalendarProvider;
+  res.json({ events: latestCalendarData, cached: false, provider: latestCalendarProvider });
 });
 
 // Dedicated Live Forex Factory Ingestion Stream Endpoint
 app.get('/api/forex-factory-live', (req: Request, res: Response) => {
   res.json({
     status: 'ok',
+    provider: latestCalendarProvider,
     count: latestCalendarData.length,
     events: latestCalendarData,
     timestamp: Date.now(),
@@ -2249,6 +2587,9 @@ async function startServer() {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
+
+  // Prime live Forex Factory calendar immediately on server startup
+  await syncLiveCalendarPipeline(true);
 
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`OTIVO FX News Server running on http://0.0.0.0:${PORT}`);

@@ -119,14 +119,14 @@ const renderSymbolAvatar = (
         src={logoUrl}
         alt={sym}
         onError={onError}
-        className={`${sizeClass} rounded-full object-cover shadow-xs border border-white/60 bg-slate-100`}
+        className={`${sizeClass} rounded-full object-cover border border-[var(--line)] bg-[var(--surface-alt)]`}
         loading="lazy"
       />
     );
   }
 
   return (
-    <div className={`${sizeClass} rounded-full flex items-center justify-center font-mono font-black shadow-xs border border-white/60 ${color.bg} ${color.text}`}>
+    <div className={`${sizeClass} rounded-full flex items-center justify-center font-mono font-black border border-[var(--line)] ${color.bg} ${color.text}`}>
       {sym.slice(0, 1)}
     </div>
   );

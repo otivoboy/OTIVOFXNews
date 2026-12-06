@@ -594,32 +594,27 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
   return (
     <>
       {/* ======================================================== */}
-      {/* FLOATING ACTION BUTTON (Brown Theme with ai.png) */}
+      {/* FLOATING ASSISTANT TRIGGER                               */}
       {/* ======================================================== */}
       <div className="fixed bottom-5 right-5 z-40 select-none">
-        <div className="relative group">
-          <button
-            onClick={onToggle}
-            className={`relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden border ${
-              isOpen
-                ? 'bg-[#180f0a] border-[#c88a4b] shadow-[0_0_25px_rgba(200,138,75,0.55)] scale-105'
-                : 'bg-[#140d09]/95 hover:bg-[#1f130c] border-[#b37446]/40 hover:border-[#c88a4b] shadow-[0_6px_28px_rgba(0,0,0,0.8)] hover:shadow-[0_0_25px_rgba(200,138,75,0.4)] hover:scale-105'
-            }`}
-            title="OTIVO AI Assistant"
-            aria-label="Open OTIVO AI Assistant"
-          >
-            {/* Animated Ambient Pulse Background (Brown/Bronze) */}
-            <span className="absolute inset-0 bg-gradient-to-tr from-[#b37446]/20 via-transparent to-[#7c3f1a]/20 animate-pulse" />
-
-            {/* ai.png Icon with fallback */}
-            <img
-              src="/logo2.png"
-              alt="OTIVO AI"
-              className="relative w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_0_8px_rgba(200,138,75,0.5)] transition-transform duration-300 group-hover:scale-110"
-              loading="eager"
-            />
-          </button>
-        </div>
+        <button
+          onClick={onToggle}
+          style={{ boxShadow: 'var(--shadow-menu)' }}
+          className={`flex items-center justify-center w-12 h-12 p-2 rounded-[6px] border transition-colors duration-150 cursor-pointer ${
+            isOpen
+              ? 'bg-[var(--surface-alt)] border-[var(--accent)]'
+              : 'bg-[var(--surface)] hover:bg-[var(--surface-alt)] border-[var(--line)]'
+          }`}
+          title={isOpen ? 'Close assistant' : 'Open assistant'}
+          aria-label={isOpen ? 'Close assistant' : 'Open assistant'}
+        >
+          <img
+            src="/logo2.png"
+            alt="Assistant"
+            className="w-8 h-8 object-contain"
+            loading="eager"
+          />
+        </button>
       </div>
 
       {/* ======================================================== */}

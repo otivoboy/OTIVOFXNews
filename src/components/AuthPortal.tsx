@@ -420,7 +420,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
             {/* Brand Logo Wrap */}
             <div className="flex items-center gap-2.5 mb-3.5">
               <img
-                src="/logo.png"
+                src="/logo2.png"
                 alt="OTIVO logo"
                 className="w-7 h-7 object-contain rounded-md shadow-[0_0_8px_#00ffaa]"
                 onError={(e) => {
@@ -588,7 +588,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
             {/* Brand Logo Wrap */}
             <div className="flex items-center gap-2.5 mb-2.5">
               <img
-                src="/logo.png"
+                src="/logo2.png"
                 alt="OTIVO logo"
                 className="w-7 h-7 object-contain rounded-md shadow-[0_0_8px_#00ffaa]"
                 onError={(e) => {

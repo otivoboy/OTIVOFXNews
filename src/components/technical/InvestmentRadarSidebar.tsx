@@ -190,36 +190,36 @@ export const InvestmentRadarSidebar: React.FC<InvestmentRadarSidebarProps> = ({
   return (
     <div className="flex gap-2">
       {/* Main Radar Card */}
-      <div className="flex-1 bg-[#ffffff] border border-[#e2dcd2] rounded-xl p-4 sm:p-5 space-y-4 shadow-xs">
+      <div className="flex-1 bg-[var(--surface)] border border-[var(--line)] rounded-xl p-4 sm:p-5 space-y-4">
         {/* Radar Icon & Hero Header */}
-        <div className="text-center space-y-1.5 pb-3 border-b border-[#e2dcd2]">
-          <div className="w-12 h-12 mx-auto rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mb-1">
+        <div className="text-center space-y-1.5 pb-3 border-b border-[var(--line)]">
+          <div className="w-12 h-12 mx-auto rounded-full bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300 mb-1">
             <Compass className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-slate-900 font-sans">
+          <h3 className="text-sm font-bold text-[var(--ink)] font-sans">
             What's on Your Investment Radar?
           </h3>
-          <p className="text-xs text-slate-500 font-sans leading-relaxed">
+          <p className="text-xs text-[var(--muted)] font-sans leading-relaxed">
             Add the assets you care about to your watchlist, and we'll make sure to keep you always up-to-date
           </p>
         </div>
 
         {/* Search Symbols Bar */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search symbols to add"
-            className="w-full pl-9 pr-3 py-2 bg-[#faf8f4] border border-[#d8d0c4] rounded-lg text-xs font-sans text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 transition"
+            className="w-full pl-9 pr-3 py-2 bg-[var(--paper)] border border-[var(--line)] rounded-lg text-xs font-sans text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-sky-400 transition"
           />
         </div>
 
         {/* Watchlist Section Header */}
         <div>
-          <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#eee8dc]">
-            <span className="text-[11px] font-mono text-slate-500 font-semibold uppercase">
+          <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[var(--line)]">
+            <span className="text-[11px] font-mono text-[var(--muted)] font-semibold uppercase">
               Most followed / Watchlist
             </span>
           </div>
@@ -234,30 +234,30 @@ export const InvestmentRadarSidebar: React.FC<InvestmentRadarSidebarProps> = ({
                   onClick={() => onSelectAsset?.(item.symbol)}
                   className={`p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between group ${
                     isSelected
-                      ? 'bg-sky-50/70 border-sky-300 ring-1 ring-sky-300'
-                      : 'bg-[#faf8f4] hover:bg-[#f3eee4] border-[#e2dcd2]'
+                      ? 'bg-sky-500/15 border-sky-400/50 ring-1 ring-sky-500/30'
+                      : 'bg-[var(--surface-alt)] hover:bg-[var(--paper)] border-[var(--line)]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-slate-900 font-mono group-hover:text-sky-700 transition">
+                      <span className="text-xs font-bold text-[var(--ink)] font-mono group-hover:text-sky-300 transition">
                         {item.symbol}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 font-sans">
+                    <div className="text-[11px] text-[var(--muted)] font-sans">
                       {item.name}
                     </div>
                   </div>
 
                   <div className="text-right font-mono">
-                    <div className="text-xs font-bold text-slate-900">
+                    <div className="text-xs font-bold text-[var(--ink)]">
                       {item.price > 100
                         ? item.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                         : item.price.toFixed(4)}
                     </div>
                     <div
                       className={`text-[10px] font-bold ${
-                        item.isPositive ? 'text-emerald-700' : 'text-rose-700'
+                        item.isPositive ? 'text-[var(--status-pos)]' : 'text-[var(--status-neg)]'
                       }`}
                     >
                       {item.isPositive ? '+' : ''}
@@ -272,48 +272,48 @@ export const InvestmentRadarSidebar: React.FC<InvestmentRadarSidebarProps> = ({
         </div>
       </div>
 
-      {/* Side Quick Tools Rail (Investing.com style) */}
-      <div className="hidden xl:flex flex-col items-center gap-4 py-4 px-2 bg-[#ffffff] border border-[#e2dcd2] rounded-xl text-slate-500 shadow-xs">
+      {/* Side Quick Tools Rail */}
+      <div className="hidden xl:flex flex-col items-center gap-4 py-4 px-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--muted)]">
         <button
-          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-700 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-300 transition cursor-pointer"
           title="Watchlist"
         >
           <Star className="w-4 h-4" />
           <span className="text-[9px]">Watchlist</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-700 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-300 transition cursor-pointer"
           title="Alerts"
         >
           <Bell className="w-4 h-4" />
           <span className="text-[9px]">Alerts</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-700 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-300 transition cursor-pointer"
           title="Top Brokers"
         >
           <Layers className="w-4 h-4" />
           <span className="text-[9px]">Brokers</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-700 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-300 transition cursor-pointer"
           title="Breaking News"
         >
           <Newspaper className="w-4 h-4" />
           <span className="text-[9px]">News</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-700 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] hover:text-sky-300 transition cursor-pointer"
           title="Technical Tools"
         >
           <Wrench className="w-4 h-4" />
           <span className="text-[9px]">Tools</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1 text-[10px] text-amber-700 hover:text-amber-900 transition cursor-pointer"
+          className="flex flex-col items-center gap-1 text-[10px] text-[var(--status-warn)] hover:text-amber-200 transition cursor-pointer"
           title="AI Macro Agent"
         >
-          <Bot className="w-4 h-4 text-amber-600" />
+          <Bot className="w-4 h-4 text-[var(--status-warn)]" />
           <span className="text-[9px] font-bold">AI Intel</span>
         </button>
       </div>

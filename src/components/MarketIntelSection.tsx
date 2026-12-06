@@ -116,23 +116,23 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
   };
 
   return (
-    <section className="bg-[#ffffff] border border-[#e2dcd2] rounded-xl overflow-hidden shadow-sm mt-4">
+    <section className="bg-[var(--surface)] border border-[var(--line)] rounded-lg overflow-hidden mt-4 text-[var(--ink)]">
       {/* Top Banner */}
-      <div className="bg-[#faf8f4] p-3.5 sm:p-4 border-b border-[#e2dcd2] flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[var(--surface-alt)] p-3.5 sm:p-4 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-sky-100 border border-sky-200 text-sky-800">
+          <div className="p-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300">
             <Globe className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-wide font-sans">
+              <h3 className="text-sm sm:text-base font-bold text-[var(--ink)] tracking-wide font-sans">
                 Raw Market Data & Intelligence News Feed
               </h3>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#f1ebe0] text-slate-800 border border-[#ded5c6]">
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--paper)] text-[var(--ink)] border border-[var(--line)]">
                 LIVE MACRO WIRE
               </span>
             </div>
-            <p className="text-[11px] text-slate-600 mt-0.5 font-sans">
+            <p className="text-[11px] text-[var(--muted)] mt-0.5 font-sans">
               Google Serper Search real-time news aggregation & Alpha Vantage macroeconomic fundamentals
             </p>
           </div>
@@ -140,16 +140,16 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
 
         <div className="flex items-center gap-2">
           {intelData && (
-            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded bg-[#f1ebe0] border border-[#ded5c6] text-[11px] font-mono text-slate-700">
-              <Clock className="w-3.5 h-3.5 text-sky-700" />
-              <span>Latency: <strong className="text-emerald-700 font-bold">{intelData.meta.latencyMs}ms</strong></span>
+            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--paper)] border border-[var(--line)] text-[11px] font-mono text-[var(--muted)]">
+              <Clock className="w-3.5 h-3.5 text-sky-400" />
+              <span>Latency: <strong className="text-[var(--status-pos)] font-bold">{intelData.meta.latencyMs}ms</strong></span>
             </div>
           )}
 
           <button
             onClick={() => fetchMarketIntel()}
             disabled={loading}
-            className="flex items-center gap-2 bg-[#0f172a] hover:bg-[#1e293b] disabled:opacity-50 text-white px-3.5 py-1.5 sm:py-2 rounded-lg text-xs font-bold font-mono transition shadow-sm cursor-pointer"
+            className="flex items-center gap-2 bg-[var(--accent-solid)] hover:bg-[var(--accent-hover)] disabled:opacity-50 text-white px-3.5 py-1.5 sm:py-2 rounded-lg text-xs font-bold font-mono transition cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{loading ? 'Fetching Intel...' : 'Refresh Intel Wire'}</span>
@@ -158,14 +158,14 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
       </div>
 
       {/* Interactive Controls & Query Bar */}
-      <div className="bg-[#faf8f4] border-b border-[#e2dcd2] p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div className="bg-[var(--surface-alt)] border-b border-[var(--line)] p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
         {/* Symbol Select */}
         <div className="md:col-span-3 flex items-center gap-2">
-          <label className="text-[11px] font-mono text-slate-500 uppercase flex-shrink-0">Symbol:</label>
+          <label className="text-[11px] font-mono text-[var(--muted)] uppercase flex-shrink-0">Symbol:</label>
           <select
             value={selectedSymbol.symbol}
             onChange={(e) => handleSymbolChange(e.target.value)}
-            className="w-full bg-[#ffffff] border border-[#ded5c6] focus:border-sky-500 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono outline-none transition cursor-pointer"
+            className="w-full bg-[var(--paper)] border border-[var(--line)] focus:border-[var(--accent)] rounded px-2.5 py-1.5 text-xs text-[var(--ink)] font-mono outline-none transition cursor-pointer"
           >
             {SYMBOL_OPTIONS.map((opt) => (
               <option key={opt.symbol} value={opt.symbol}>
@@ -177,11 +177,11 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
 
         {/* Fundamental Indicator Select */}
         <div className="md:col-span-3 flex items-center gap-2">
-          <label className="text-[11px] font-mono text-slate-500 uppercase flex-shrink-0">Indicator:</label>
+          <label className="text-[11px] font-mono text-[var(--muted)] uppercase flex-shrink-0">Indicator:</label>
           <select
             value={indicator}
             onChange={(e) => handleIndicatorChange(e.target.value)}
-            className="w-full bg-[#ffffff] border border-[#ded5c6] focus:border-sky-500 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono outline-none transition cursor-pointer"
+            className="w-full bg-[var(--paper)] border border-[var(--line)] focus:border-[var(--accent)] rounded px-2.5 py-1.5 text-xs text-[var(--ink)] font-mono outline-none transition cursor-pointer"
           >
             {INDICATOR_OPTIONS.map((ind) => (
               <option key={ind.id} value={ind.id}>
@@ -194,7 +194,7 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
         {/* Search Query Input */}
         <div className="md:col-span-6 flex items-center gap-2">
           <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
             <input
               type="text"
               value={searchQuery}
@@ -208,12 +208,12 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
                 }
               }}
               placeholder="Search news query..."
-              className="w-full bg-[#ffffff] border border-[#ded5c6] focus:border-sky-500 rounded pl-8 pr-2.5 py-1.5 text-xs text-slate-900 font-mono outline-none transition"
+              className="w-full bg-[var(--paper)] border border-[var(--line)] focus:border-[var(--accent)] rounded pl-8 pr-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)] font-mono outline-none transition"
             />
           </div>
           <button
             onClick={() => fetchMarketIntel(selectedSymbol, indicator, searchQuery)}
-            className="px-3 py-1.5 bg-[#f1ebe0] hover:bg-[#eae2d4] text-slate-800 border border-[#ded5c6] rounded text-xs font-mono font-medium transition cursor-pointer"
+            className="px-3 py-1.5 bg-[var(--paper)] hover:bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded text-xs font-mono font-medium transition cursor-pointer"
           >
             Run
           </button>
@@ -221,14 +221,14 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
       </div>
 
       {/* Tabs Navigator */}
-      <div className="flex items-center justify-between px-4 pt-3 border-b border-[#e2dcd2] bg-[#f8f5ee]">
+      <div className="flex items-center justify-between px-4 pt-3 border-b border-[var(--line)] bg-[var(--paper)]">
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab('news')}
             className={`flex items-center gap-2 px-3 py-2 text-xs font-bold font-mono transition border-b-2 cursor-pointer ${
               activeTab === 'news'
-                ? 'border-emerald-700 text-emerald-900 bg-[#ffffff] rounded-t-md shadow-2xs'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--surface)] rounded-t-md'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <Newspaper className="w-3.5 h-3.5" />
@@ -239,8 +239,8 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
             onClick={() => setActiveTab('fundamentals')}
             className={`flex items-center gap-2 px-3 py-2 text-xs font-bold font-mono transition border-b-2 cursor-pointer ${
               activeTab === 'fundamentals'
-                ? 'border-emerald-700 text-emerald-900 bg-[#ffffff] rounded-t-md shadow-2xs'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--surface)] rounded-t-md'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -252,8 +252,8 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
       {/* Main Content Area */}
       <div className="p-4 sm:p-5">
         {loading && !intelData ? (
-          <div className="py-12 flex flex-col items-center justify-center gap-3 text-slate-600">
-            <RefreshCw className="w-6 h-6 animate-spin text-sky-700" />
+          <div className="py-12 flex flex-col items-center justify-center gap-3 text-[var(--muted)]">
+            <RefreshCw className="w-6 h-6 animate-spin text-sky-400" />
             <p className="text-xs font-mono">Executing simultaneous fetchMarketIntel() requests...</p>
           </div>
         ) : (
@@ -261,15 +261,15 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
             {/* TAB 1: News Intel */}
             {activeTab === 'news' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2 pb-1 border-b border-[#e2dcd2]">
+                <div className="flex items-center justify-between flex-wrap gap-2 pb-1 border-b border-[var(--line)]">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-sky-600 animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900 font-mono">
+                    <span className="w-2 h-2 rounded-full bg-sky-400" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] font-mono">
                       News Intel & Organic Headlines
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-slate-600">
-                    Query: <code className="text-sky-900 font-bold">"{intelData?.meta.query || searchQuery}"</code>
+                  <div className="text-[11px] font-mono text-[var(--muted)]">
+                    Query: <code className="text-sky-300 font-bold">"{intelData?.meta.query || searchQuery}"</code>
                   </div>
                 </div>
 
@@ -278,29 +278,29 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
                     {intelData.news.map((item, index) => (
                       <div
                         key={index}
-                        className="bg-[#ffffff] hover:bg-[#faf8f4] border border-[#e2dcd2] hover:border-[#cbc1b0] rounded-lg p-3.5 sm:p-4 transition duration-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3 group shadow-2xs"
+                        className="bg-[var(--surface-alt)] hover:bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3.5 sm:p-4 transition duration-150 flex flex-col sm:flex-row sm:items-start justify-between gap-3 group"
                       >
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-900 border border-sky-200">
+                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
                               #{item.position || index + 1} Organic
                             </span>
-                            <span className="text-xs font-semibold text-slate-700 flex items-center gap-1">
-                              <Globe className="w-3 h-3 text-slate-400" />
+                            <span className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1">
+                              <Globe className="w-3 h-3 text-[var(--muted)]" />
                               {item.source}
                             </span>
                             {item.date && (
-                              <span className="text-[11px] text-slate-500 font-mono">
+                              <span className="text-[11px] text-[var(--muted)] font-mono">
                                 • {item.date}
                               </span>
                             )}
                           </div>
 
-                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug font-sans">
+                          <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors leading-snug font-sans">
                             {item.title}
                           </h4>
 
-                          <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                          <p className="text-xs text-[var(--muted)] leading-relaxed font-sans">
                             {item.snippet}
                           </p>
                         </div>
@@ -310,7 +310,7 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
                             href={item.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-shrink-0 self-start sm:self-center p-2 rounded bg-[#f1ebe0] hover:bg-[#eae2d4] border border-[#ded5c6] text-slate-600 hover:text-sky-800 transition"
+                            className="flex-shrink-0 self-start sm:self-center p-2 rounded bg-[var(--paper)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)] hover:text-sky-300 transition"
                             title="Read original source"
                           >
                             <ExternalLink className="w-4 h-4" />
@@ -320,7 +320,7 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
                     ))}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-500 italic py-6 text-center">
+                  <div className="text-xs text-[var(--muted)] italic py-6 text-center">
                     No organic news items found for this query.
                   </div>
                 )}
@@ -330,80 +330,80 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
             {/* TAB 2: Alpha Vantage Fundamentals */}
             {activeTab === 'fundamentals' && intelData?.fundamentals && (
               <div className="space-y-5">
-                <div className="flex items-center justify-between flex-wrap gap-2 pb-1 border-b border-[#e2dcd2]">
+                <div className="flex items-center justify-between flex-wrap gap-2 pb-1 border-b border-[var(--line)]">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900 font-mono">
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] font-mono">
                       Macro Fundamentals Engine
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-slate-600">
-                    Endpoint: <code className="text-emerald-800 font-bold">function={intelData.indicator}</code>
+                  <div className="text-[11px] font-mono text-[var(--muted)]">
+                    Endpoint: <code className="text-[var(--accent)] font-bold">function={intelData.indicator}</code>
                   </div>
                 </div>
 
                 {/* KPI Overview Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-lg p-4">
-                    <div className="text-[11px] font-mono text-slate-500 uppercase mb-1">
+                  <div className="bg-[var(--surface-alt)] border border-[var(--line)] rounded-lg p-4">
+                    <div className="text-[11px] font-mono text-[var(--muted)] uppercase mb-1">
                       Latest Reading
                     </div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 flex items-baseline gap-1.5">
-                      <span className="text-emerald-700">{intelData.fundamentals.latestReading?.value || '--'}</span>
-                      <span className="text-xs text-slate-500 font-sans">{intelData.fundamentals.unit}</span>
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-[var(--ink)] flex items-baseline gap-1.5 tabular-nums">
+                      <span className="text-[var(--status-pos)]">{intelData.fundamentals.latestReading?.value || '--'}</span>
+                      <span className="text-xs text-[var(--muted)] font-sans">{intelData.fundamentals.unit}</span>
                     </div>
-                    <div className="text-[10px] text-slate-500 font-mono mt-1">
+                    <div className="text-[10px] text-[var(--muted)] font-mono mt-1">
                       Report Date: {intelData.fundamentals.latestReading?.date || 'Latest'}
                     </div>
                   </div>
 
-                  <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-lg p-4">
-                    <div className="text-[11px] font-mono text-slate-500 uppercase mb-1">
+                  <div className="bg-[var(--surface-alt)] border border-[var(--line)] rounded-lg p-4">
+                    <div className="text-[11px] font-mono text-[var(--muted)] uppercase mb-1">
                       Indicator Definition
                     </div>
-                    <div className="text-xs font-semibold text-slate-800 line-clamp-2">
+                    <div className="text-xs font-semibold text-[var(--ink)] line-clamp-2">
                       {intelData.fundamentals.name}
                     </div>
-                    <div className="text-[10px] text-slate-500 font-mono mt-1">
+                    <div className="text-[10px] text-[var(--muted)] font-mono mt-1">
                       Frequency: {intelData.fundamentals.interval}
                     </div>
                   </div>
 
-                  <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-lg p-4">
-                    <div className="text-[11px] font-mono text-slate-500 uppercase mb-1">
+                  <div className="bg-[var(--surface-alt)] border border-[var(--line)] rounded-lg p-4">
+                    <div className="text-[11px] font-mono text-[var(--muted)] uppercase mb-1">
                       Macro Impact Bias
                     </div>
-                    <div className="text-xs font-semibold text-sky-900">
+                    <div className="text-xs font-semibold text-sky-300">
                       {indicator === 'CPI' || indicator === 'INFLATION'
                         ? 'Hawkish for USD when higher than trend'
                         : indicator === 'UNEMPLOYMENT'
                         ? 'Dovish rate cut pressure when rising'
                         : 'Growth & Business Cycle Support'}
                     </div>
-                    <div className="text-[10px] text-slate-500 font-mono mt-1">
+                    <div className="text-[10px] text-[var(--muted)] font-mono mt-1">
                       Multi-Market direct transmission
                     </div>
                   </div>
                 </div>
 
                 {/* Historical Series Table */}
-                <div className="bg-[#faf8f4] border border-[#e2dcd2] rounded-lg p-4">
-                  <h4 className="text-xs font-mono font-bold text-slate-900 uppercase mb-3 flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-sky-700" />
+                <div className="bg-[var(--surface-alt)] border border-[var(--line)] rounded-lg p-4">
+                  <h4 className="text-xs font-mono font-bold text-[var(--ink)] uppercase mb-3 flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5 text-sky-400" />
                     Historical Time Series Readings
                   </h4>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left font-mono text-xs">
+                    <table className="w-full text-left font-mono text-xs tabular-nums">
                       <thead>
-                        <tr className="border-b border-[#e2dcd2] text-slate-500">
+                        <tr className="border-b border-[var(--line)] text-[var(--muted)]">
                           <th className="pb-2 font-medium">Date Period</th>
                           <th className="pb-2 font-medium">Value</th>
                           <th className="pb-2 font-medium">MoM Trend</th>
                           <th className="pb-2 font-medium text-right">Relative Momentum</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#e2dcd2]">
+                      <tbody className="divide-y divide-[var(--line)]">
                         {intelData.fundamentals.data.map((item, idx) => {
                           const prev = intelData.fundamentals.data[idx + 1];
                           const curVal = parseFloat(item.value);
@@ -413,28 +413,28 @@ export const MarketIntelSection: React.FC<MarketIntelSectionProps> = ({
                           const isDown = diff < 0;
 
                           return (
-                            <tr key={idx} className="hover:bg-[#ffffff] transition">
-                              <td className="py-2 text-slate-700">{item.date}</td>
-                              <td className="py-2 font-bold text-slate-900">{item.value}</td>
+                            <tr key={idx} className="hover:bg-[var(--paper)] transition">
+                              <td className="py-2 text-[var(--muted)]">{item.date}</td>
+                              <td className="py-2 font-bold text-[var(--ink)]">{item.value}</td>
                               <td className="py-2">
                                 {prevVal === null ? (
-                                  <span className="text-slate-400">--</span>
+                                  <span className="text-[var(--muted)]">--</span>
                                 ) : isUp ? (
-                                  <span className="text-rose-700 flex items-center gap-1 text-[11px] font-bold">
+                                  <span className="text-[var(--status-neg)] flex items-center gap-1 text-[11px] font-bold">
                                     ▲ +{diff.toFixed(2)}
                                   </span>
                                 ) : isDown ? (
-                                  <span className="text-emerald-700 flex items-center gap-1 text-[11px] font-bold">
+                                  <span className="text-[var(--status-pos)] flex items-center gap-1 text-[11px] font-bold">
                                     ▼ {diff.toFixed(2)}
                                   </span>
                                 ) : (
-                                  <span className="text-slate-500 text-[11px]">— 0.00</span>
+                                  <span className="text-[var(--muted)] text-[11px]">— 0.00</span>
                                 )}
                               </td>
                               <td className="py-2 text-right">
-                                <span className="inline-block w-16 bg-[#e2dcd2] rounded-full h-1.5 overflow-hidden align-middle">
+                                <span className="inline-block w-16 bg-[var(--paper)] rounded-full h-1.5 overflow-hidden align-middle">
                                   <span
-                                    className="bg-emerald-600 h-full block"
+                                    className="bg-[var(--accent)] h-full block"
                                     style={{
                                       width: `${Math.min(100, Math.max(15, (curVal / (parseFloat(intelData.fundamentals.data[0].value) || 1)) * 100))}%`,
                                     }}
